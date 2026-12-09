@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy Litmus Test</title>
+<meta name="claude:search" content="A report on how to test and build strategic skill in product management by keeping a decision log, prediction ledger, trade-off register and other instruments. It shows how product sense decisions add up to strategy, maps the strategy-related Amazon leadership principles to evidence, and includes a self-scoring rubric. Dark plum report with a scatter chart of a year of decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference report for a product leader, calm and exact
+   IDEA a pilot's logbook review: a year of decisions plotted, then the instruments that produce the plot
+   PICTURE a stream of decisions over 12 months, scattered by alignment to the guiding policy, with the coherent pattern drawn through them
+   COLOUR plum-black ground, white ink, rose for aligned calls and emphasis, dusk for off-policy calls and rules
+   TYPE Inter Tight 300 for titles and big figures, Inter for text
+   LAYOUT title and conclusion across the top, chart full width with figures in a row beneath; phone stacks title, chart, figures */
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fbf6fc;--soft:#d9cfe0;--dusk:#8f7aa8;--rose:#ff8fa3;--line:#3a2a42;--panel:#24172b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px);max-width:22ch}
+h2{font-weight:300;font-size:clamp(26px,3.2vw,34px);margin-bottom:14px;max-width:30ch}
+h3{font-weight:500;font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--rose)}
+.lede{font-size:18px;color:var(--soft);margin-top:16px;max-width:68ch}
+.small{font-size:13px;color:var(--dusk)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--soft);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:20px;border:1px solid var(--line)}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--rose);color:var(--ink);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.fig{position:relative;min-height:340px;margin-top:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px Inter,sans-serif}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:18px}
+.figs div{border-top:1px solid var(--line);padding-top:10px}
+.figs b{display:block;font:300 clamp(30px,4vw,42px)/1.05 "Inter Tight",sans-serif;color:var(--rose)}
+.figs span{font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td:first-child{font-weight:600}
+.inst{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px}
+.inst article{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.inst .tag{display:inline-block;font-size:13px;color:var(--bg);background:var(--rose);border-radius:12px;padding:1px 9px;margin-bottom:8px}
+.inst .tag.b{background:var(--dusk);color:var(--ink)}
+.inst ul{margin:6px 0 0;padding-left:18px}
+.inst li{margin-bottom:4px}
+.quad{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:14px;font-size:15px}
+.quad div{padding:14px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.quad .h{background:none;border:0;color:var(--soft);font-size:14px;padding:6px}
+.quad .good{border-color:var(--rose)}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px;line-height:1.5;white-space:pre}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--rose);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{background:var(--rose);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+select{font:16px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--dusk);border-radius:6px;min-height:44px;padding:0 8px;width:100%}
+.rub td:last-child{width:11em}
+.meter{height:14px;background:var(--panel);border-radius:7px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--rose);width:0;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin:18px 0 10px}
+.score b{font:300 clamp(40px,6vw,60px)/1 "Inter Tight",sans-serif;color:var(--rose)}
+.cad{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:16px}
+.cad div{border-left:2px solid var(--rose);padding:4px 0 4px 14px}
+.cad b{display:block;font:500 20px "Inter Tight",sans-serif}
+footer{color:var(--dusk);font-size:14px}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--dusk);font-weight:400}.rub td:last-child{width:auto}.quad{font-size:14px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="scroll" aria-label="Sections">
+<a href="#premise">Product sense and strategy</a><a href="#instruments">Instruments to keep</a><a href="#log">Decision log</a><a href="#amazon">Amazon principles</a><a href="#metrics">Metrics</a><a href="#rubric">Self-score</a><a href="#cadence">Cadence</a><a href="#sources">Sources</a>
+</nav>
+
+<header class="band"><div class="wrap">
+<h1>Strategy skill shows up as a coherent pattern in your decisions, not in your frameworks</h1>
+<p class="lede">You can't test yourself as a strategist from one plan. Keep a written trail of product-sense decisions, predictions and trade-offs, then review it every quarter for <strong>coherence</strong> (do the calls add up to one direction?), <strong>calibration</strong> (were your predictions right as often as you said?) and <strong>allocation</strong> (did money and people follow the strategy?). The chart is twelve months of logged decisions: each dot is one product-sense call, and the strategy is the pattern they form.</p>
+<div class="fig" id="streamBox" role="img" aria-label="Scatter of 24 decisions across 12 months, most clustered in the guiding-policy band"><svg id="stream"></svg></div>
+<div class="figs" id="figs"></div>
+<p class="small" style="margin-top:12px">The chart and figures are sample data that show the method; your own log replaces them.</p>
+</div></header>
+<hr>
+
+<section class="band" id="premise"><div class="wrap">
+<h2>Product sense is what strategy is built from, but a pile of good calls is not yet a strategy</h2>
+<div class="two">
+<div>
+<p>Your premise holds up in the research. Henry Mintzberg defined realised strategy as <em>“a pattern in a stream of decisions”</em> and separated deliberate strategy (planned) from emergent strategy (the pattern that forms from many calls). Product sense is the quality of each call: who the user is, what problem matters, which solution fits.</p>
+<p>The gap is what aggregation alone does not supply. Twenty sound feature calls can still point in twenty directions. Rumelt calls the missing piece <strong>coherent action</strong>: decisions that reinforce one another because they serve a single diagnosis and guiding policy. Strategy also works top-down: it tells product sense which problems to spend on in the first place.</p>
+<p>So the working model is a loop. Strategy sets the guiding policy, product-sense calls carry it out and produce evidence, and the evidence revises the strategy. Testing yourself means testing both halves and the joint between them.</p>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Dimension</th><th>Product sense</th><th>Strategy</th></tr></thead>
+<tbody>
+<tr><td>Unit</td><td>One decision about a user, problem or solution</td><td>A set of decisions that reinforce each other</td></tr>
+<tr><td>Horizon</td><td>Weeks to a release</td><td>Quarters to years, with staging</td></tr>
+<tr><td>Main question</td><td>Is this the right thing for this user?</td><td>Where do we play, how do we win, what do we refuse?</td></tr>
+<tr><td>Competitors</td><td>Usually in the background</td><td>Central: why can't others copy it?</td></tr>
+<tr><td>Trade-offs</td><td>Within a feature</td><td>Across products, segments and budget</td></tr>
+<tr><td>Evidence of skill</td><td>User outcomes, adoption, critique quality</td><td>Coherence, calibration, durable advantage, allocation</td></tr>
+<tr><td>Failure mode</td><td>Building what nobody needs</td><td>Good features adding up to no position</td></tr>
+</tbody></table></div>
+</div>
+</div></section>
+<hr>
+
+<section class="band" id="instruments"><div class="wrap">
+<h2>Keep eleven instruments; the first four give most of the signal</h2>
+<p>Each instrument leaves evidence you can review later. The rose ones are the core set and take about fifteen minutes a week. The others are periodic.</p>
+<div class="inst" id="inst"></div>
+</div></section>
+<hr>
+
+<section class="band" id="log"><div class="wrap">
+<h2>The decision log is the foundation: write it before the outcome is known</h2>
+<div class="two">
+<div>
+<p>Log a decision when it is hard to reverse, has a budget or headcount attached, involves saying no to a stakeholder, or rests on a forecast. Amazon's split between one-way and two-way doors is a good filter: log every one-way door, and sample the two-way doors.</p>
+<p>The fields below each feed a metric in the review. The key rule is that the left column is written <strong>on the day</strong>. Rewriting your reasons after the result is in destroys the test.</p>
+<div class="scroll"><table class="stack" id="logT">
+<thead><tr><th>Field</th><th>Sample entry</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:8px">The entry is an illustrative payments example, not a real record.</p>
+</div>
+<div>
+<h3>Template to copy</h3>
+<p>Paste into Notion, Confluence, Excel or a notes app. One row per decision.</p>
+<pre id="tpl"></pre>
+<button id="copyBtn" type="button">Copy template</button> <span id="copyMsg" class="small" role="status"></span>
+</div>
+</div>
+</div></section>
+<hr>
+
+<section class="band" id="amazon"><div class="wrap">
+<h2>Nine Amazon principles bear on strategy; each needs a piece of evidence, not a story</h2>
+<p>Four bear on it directly and five indirectly. Interview stories prove you can tell a story. The column on the right is the trail from your instruments that would show the principle in practice.</p>
+<div class="scroll"><table class="stack" id="lpT">
+<thead><tr><th>Principle</th><th>Link to strategy</th><th>What it tests</th><th>Evidence from your instruments</th></tr></thead><tbody></tbody></table></div>
+<p class="small" style="margin-top:8px">The other seven principles (Hire and Develop the Best, Insist on the Highest Standards, Frugality, Earn Trust, Deliver Results, Strive to be Earth’s Best Employer, Success and Scale Bring Broad Responsibility) are mainly about execution and culture.</p>
+<p>Amazon practices worth adopting along with the principles: <strong>Working Backwards</strong> (write the press release and FAQ before building, which forces a diagnosis and a customer-level claim), the <strong>six-page narrative</strong> (prose exposes fuzzy reasoning that slides hide), and <strong>one-way versus two-way doors</strong> (match the depth of analysis to how reversible the decision is).</p>
+</div></section>
+<hr>
+
+<section class="band" id="metrics"><div class="wrap">
+<h2>Six numbers from the log tell you whether you are getting better</h2>
+<div class="two">
+<div class="scroll"><table class="stack" id="metT">
+<thead><tr><th>Metric</th><th>How to compute</th><th>Healthy sign</th></tr></thead><tbody></tbody></table></div>
+<div>
+<h3>Judge the decision separately from the outcome</h3>
+<p>Annie Duke calls the error of grading decisions by results <em>resulting</em>. Score each logged decision on process quality (were the options, information and reasoning sound?) and separately on outcome, then place it in this grid.</p>
+<div class="quad">
+<div class="h"></div><div class="h">Good outcome</div><div class="h">Bad outcome</div>
+<div class="h">Good process</div><div class="good"><b>Earned</b><br>Repeat the process.</div><div class="good"><b>Bad luck</b><br>Keep the process; check whether the risk was sized right.</div>
+<div class="h">Poor process</div><div><b>Lucky</b><br>The most dangerous cell: success that teaches the wrong lesson.</div><div><b>Deserved</b><br>Fix the process first.</div>
+</div>
+<p class="small" style="margin-top:10px">Over a year, a strategist's good-process decisions should land in the top row far more often than chance.</p>
+</div>
+</div>
+</div></section>
+<hr>
+
+<section class="band" id="rubric"><div class="wrap">
+<h2>Score yourself each quarter against twelve tests and track the trend, not the level</h2>
+<div class="two">
+<div>
+<p>Score each test from 0 to 3, and give 2 or 3 only if a log entry backs the score up. The score is kept in this browser only, so you can return to it.</p>
+<div class="score"><b id="tot">0</b><span id="band" style="font-size:18px"></span></div>
+<div class="meter" aria-hidden="true"><i id="bar"></i></div>
+<div class="scroll" style="margin-top:16px"><table><thead><tr><th>Band</th><th>Score</th><th>Reading</th></tr></thead><tbody id="bandT"></tbody></table></div>
+<p style="margin-top:12px"><button id="resetBtn" type="button">Reset to sample scores</button></p>
+<p class="small">Opens with sample scores for a strong executor who keeps little written evidence.</p>
+</div>
+<div class="scroll"><table class="rub stack" id="rubT">
+<thead><tr><th>Test</th><th>Source</th><th>Score</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div></section>
+<hr>
+
+<section class="band" id="cadence"><div class="wrap">
+<h2>About thirty minutes a week, in blocks that fit an unpredictable schedule</h2>
+<div class="cad">
+<div><b>After each decision, 5 minutes</b>Log the entry and a prediction with a confidence level and a review date. Two-way doors can get a one-line entry.</div>
+<div><b>Weekly, 15 minutes</b>Do one product teardown (an app such as Wise, DBS PayLah!, Revolut or Careem Pay). Add early signals and items to the trade-off register.</div>
+<div><b>Monthly, 30 minutes</b>Close predictions that have come due and update the Brier score. Re-check the assumption register against kill criteria.</div>
+<div><b>Quarterly, 90 minutes</b>Do the allocation audit, compute coherence, fill the rubric, place decisions in the process-outcome grid, and send the 360 questions.</div>
+<div><b>Yearly, half a day</b>Review the year's strategy: what emerged compared with what was planned, and which assumptions turned out wrong. Rewrite the strategy one-pager.</div>
+</div>
+</div></section>
+<hr>
+
+<section class="band" id="pitfalls"><div class="wrap">
+<h2>Five ways the test fools you</h2>
+<div class="inst" id="pit"></div>
+</div></section>
+<hr>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ul id="src" style="padding-left:18px;max-width:80ch"></ul>
+<p class="small">Books without a stable public page are cited by title. Topics with much more depth to explore: Mintzberg’s ten schools of strategy, Helmer’s 7 Powers applied to payment rails, and calibration training from the Good Judgment Project.</p>
+</div></section>
+<footer class="band"><div class="wrap">Strategy Litmus Test · Product management practice notes · December 2026</div></footer>
+
+<script>
+{
+const D=[[0.3,.7,1],[0.7,.55,1],[1.1,.2,0],[1.5,.74,1],[2.0,.62,1],[2.6,.9,0],[3.0,.66,1],[3.4,.58,1],[3.9,.12,0],[4.3,.7,1],[4.8,.6,1],[5.2,.64,1],[5.7,.94,0],[6.1,.57,1],[6.6,.68,1],[7.0,.61,1],[7.5,.25,0],[8.0,.63,1],[8.4,.59,1],[8.9,.66,1],[9.5,.62,1],[10.1,.08,0],[10.6,.6,1],[11.3,.62,1]];
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const aligned=D.filter(d=>d[2]).length,coh=Math.round(aligned/D.length*100);
+document.getElementById('figs').innerHTML=[[D.length,'decisions logged in 12 months'],[coh+'%','coherence: calls traceable to the guiding policy'],['0.18','Brier score on 31 predictions (lower is better)'],['7','explicit no’s recorded in the trade-off register']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const s=document.getElementById('stream');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,L=W<520?8:110,R=16,T=20,B=34,pw=W-L-R,ph=H-T-B;
+const x=m=>L+m/12*pw,y=v=>T+(1-v)*ph;
+let o=`<rect x="${L}" y="${y(.76)}" width="${pw}" height="${y(.5)-y(.76)}" fill="var(--rose)" opacity=".1"/>`;
+if(W>=520){o+=`<text x="${L-10}" y="${y(.63)+4}" text-anchor="end" fill="var(--rose)">Guiding policy</text><text x="${L-10}" y="${y(.95)+4}" text-anchor="end" fill="var(--dusk)">Off-policy</text><text x="${L-10}" y="${y(.12)+4}" text-anchor="end" fill="var(--dusk)">Off-policy</text>`}
+o+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--line)"/>`;
+M.forEach((m,i)=>{if(W<520&&i%2)return;o+=`<text x="${x(i+.5)}" y="${H-B+20}" text-anchor="middle" fill="var(--soft)">${m}</text>`});
+const A=D.filter(d=>d[2]);let p='';A.forEach((d,i)=>{p+=(i?'L':'M')+x(d[0]).toFixed(1)+' '+y(d[1]).toFixed(1)});
+o+=`<path d="${p}" fill="none" stroke="var(--rose)" stroke-width="1.5" opacity=".45"/>`;
+o+=`<path d="M${x(.2)} ${y(.63)}L${x(11.6)} ${y(.63)}" stroke="var(--rose)" stroke-width="3" marker-end="url(#ah)"/><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--rose)"/></marker></defs>`;
+D.forEach(d=>{o+=d[2]?`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="7" fill="var(--rose)" stroke="var(--bg)" stroke-width="2"/>`:`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="6" fill="none" stroke="var(--dusk)" stroke-width="2"/>`});
+const ax=x(5.7),ay=y(.94);const ae=ax+260>W;o+=`<text x="${ae?ax-14:ax+14}" y="${ay+4}" text-anchor="${ae?'end':'start'}" fill="var(--soft)">${W<520?'Off-policy call':'Off-policy call: worth a reason in the log'}</text>`;
+s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const I=[
+['Core','Decision log','Records each significant call before the outcome is known.',['Diagnosis, options including the opposite, choice, reversibility','What would have to be true','Prediction with confidence and review date'],'Weekly'],
+['Core','Prediction and calibration ledger','Measures whether “Are Right, A Lot” is true for you.',['State forecasts as probabilities (“70% that partner banks onboard by Q3”)','Score them with a Brier score','Compare stated confidence with your hit rate in each confidence bucket'],'Monthly'],
+['Core','Trade-off register (the No list)','Strategy is mostly what you refuse; this makes refusals visible.',['Each explicit no: segment, feature, partner, market','Who asked, why you declined','Twelve months later: was it right?'],'Weekly'],
+['Core','Assumption register','Roger Martin’s “what would have to be true” kept as a live list.',['Assumption, evidence today, cheapest test','Kill criterion: the result that makes you change course','Owner and test date'],'Monthly'],
+['Periodic','Strategy one-pager','The written strategy, tested against Rumelt’s kernel and the opposite test.',['Diagnosis, guiding policy, coherent actions','Where to play and how to win','Advantage source (7 Powers) and staging'],'Quarterly'],
+['Periodic','Resource allocation audit','Compares the strategy you state with the strategy you fund.',['Percentage of team capacity by theme versus the stated priorities','Initiatives stopped this quarter','Gap analysis'],'Quarterly'],
+['Periodic','Pre-mortem log','Gary Klein’s method: assume failure, then list the causes.',['Run before every one-way door decision','Keep the causes and check them at the review','Score how many real failure causes you predicted'],'Per big decision'],
+['Periodic','Early signal journal','Shows whether your insight comes ahead of consensus.',['Date-stamped observations: regulation, rails, competitor moves','For example MAS consultations, CBUAE open finance rules, Project Nexus','Lead time between your entry and market consensus'],'Weekly'],
+['Periodic','Product teardown log','Builds product sense through deliberate practice.',['One product a week: user, job, the hidden trade-off, the advantage','What you would change and why','Teardowns cluster into a view of where the market is going'],'Weekly'],
+['Periodic','Structured 360 questions','External check against self-deception.',['“What did I see before others did?”','“Which of my no’s was right, and which was wrong?”','“Where am I tactical when I should be strategic?”'],'Twice a year'],
+['Periodic','Altitude and time audit','Checks whether your calendar matches the role you claim.',['Sample a week: share of time on impact, execution and optics work','Share of time spent with customers, data or regulators','Target trend: more impact work each quarter'],'Quarterly']];
+document.getElementById('inst').innerHTML=I.map(i=>`<article><span class="tag ${i[0]==='Core'?'':'b'}">${i[0]} · ${i[4]}</span><h3>${i[1]}</h3><p style="color:var(--soft);margin-bottom:4px">${i[2]}</p><ul>${i[3].map(l=>`<li>${l}</li>`).join('')}</ul></article>`).join('');
+
+const LOG=[['Date','2026-03-14'],['Decision','Launch request-to-pay for corporate collections on the domestic real-time rail before retail P2P'],['Type and reversibility','One-way door: partner bank commitments and a regulator filing'],['Diagnosis','Corporates still reconcile real-time credits by hand; collections, not payments, are the bottleneck'],['Options considered','(a) Retail P2P first. (b) Corporate request-to-pay first. (c) Wait for the rail to mandate it. The opposite of (b), option (a), is reasonable, so this is a real choice.'],['What we said no to','Retail P2P marketing budget in 2026; a wallet partnership offer'],['What would have to be true','ERPs can take ISO 20022 request messages; the regulator allows the message type; at least 3 anchor corporates pilot it'],['Prediction','70% that 3 anchor corporates are live by Q3; 40% that collections volume grows 15% in 6 months'],['Second-order effects','Disputes rise as payers reject requests, so the operations runbook is needed before launch'],['Link to guiding policy','“Own corporate cash flow on real-time rails”: aligned'],['Review date','2026-09-30'],['Outcome','Filled at review: what happened, process score 1–5, outcome score 1–5, grid cell'],['Lesson','Filled at review']];
+document.getElementById('logT').tBodies[0].innerHTML=LOG.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+const tpl='Date | Decision | Type (one-way / two-way door) | Diagnosis | Options considered (incl. the opposite) | What we said no to | What would have to be true | Prediction + confidence % | Second-order effects | Link to guiding policy (aligned / off-policy + reason) | Review date | Outcome | Process score 1-5 | Outcome score 1-5 | Grid cell | Lesson';
+const pre=document.getElementById('tpl');pre.textContent=tpl.split(' | ').join('\n');
+document.getElementById('copyBtn').addEventListener('click',async()=>{const m=document.getElementById('copyMsg');try{await navigator.clipboard.writeText(tpl.split(' | ').join('\t'));m.textContent='Copied as tab-separated headers.'}catch(e){m.textContent='Copy was blocked; select the text above instead.'}});
+
+const LP=[['Are Right, A Lot','Direct','Judgment under uncertainty','Brier score and calibration curve; share of good-process decisions'],['Think Big','Direct','A bold direction others can follow','Strategy one-pager with a winning aspiration; staging toward it'],['Customer Obsession','Direct','Diagnosis grounded in real customers','Customer evidence in each log entry’s diagnosis; teardown log'],['Invent and Simplify','Direct','A distinctive “how to win”','Advantage source named per 7 Powers; options that are not just copies of competitors'],['Dive Deep','Indirect','Diagnosis that survives scrutiny','Assumption register with evidence; pre-mortems that caught real causes'],['Bias for Action','Indirect','Matching speed to reversibility','Two-way doors decided fast; one-way doors with full log entries'],['Have Backbone; Disagree and Commit','Indirect','Holding trade-offs under pressure','Trade-off register; documented disagreements and how they turned out'],['Ownership and Learn and Be Curious','Indirect','Long-term view and early insight','Early signal journal lead times; yearly retro lessons applied']];
+document.getElementById('lpT').tBodies[0].innerHTML=LP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const MET=[['Coherence ratio','Aligned decisions ÷ all logged decisions','Above 70%, and every off-policy call has a written reason'],['Brier score','Mean of (forecast − outcome)² across closed predictions','Falling over time; below 0.20 is solid'],['Good-process hit rate','Good-process decisions with good outcomes ÷ all good-process decisions','Clearly above the rate for poor-process decisions'],['Allocation gap','Capacity by theme compared with stated priority weights','Gap under 15 points on the top priority'],['Insight lead time','Months between your signal entry and market consensus','Positive and growing'],['Trade-off accuracy','No’s judged right at the 12-month review ÷ all no’s reviewed','Above 60%; a perfect score means you refused too little']];
+document.getElementById('metT').tBodies[0].innerHTML=MET.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const RUB=[['Diagnosis names the one critical challenge','Rumelt kernel',2],['Choices pass the opposite test','Roger Martin',2],['Explicit trade-offs recorded','Porter; trade-off register',1],['Assumptions listed and tested','What would have to be true',1],['Decisions trace to one guiding policy','Mintzberg; coherence ratio',2],['Predictions scored for calibration','Tetlock; Brier',0],['Process judged separately from outcome','Annie Duke',1],['Insight ahead of consensus','Early signal journal',2],['Funding matches stated strategy','Allocation audit',1],['Durable advantage named','Helmer 7 Powers',1],['Customer evidence behind calls','Customer Obsession; teardowns',3],['Staging and sequencing explicit','Strategy diamond',2]];
+const BANDS=[[0,12,'Operator','Strong delivery, little evidence of strategic choice'],[13,24,'Emerging strategist','Sound calls; coherence and calibration not yet shown'],[25,31,'Practising strategist','Choices, trade-offs and scoring in place'],[32,36,'Proven strategist','Needs at least four quarters of scored evidence']];
+const KEY='slt-rubric-v1';let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+const tb=document.getElementById('rubT').tBodies[0];
+const lab=['0 · absent','1 · occasional','2 · usual, logged','3 · consistent, proven'];
+tb.innerHTML=RUB.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><select id="r${i}" aria-label="Score for ${r[0]}">${lab.map((l,v)=>`<option value="${v}">${l}</option>`).join('')}</select></td></tr>`).join('');
+document.getElementById('bandT').innerHTML=BANDS.map(b=>`<tr><td>${b[2]}</td><td style="white-space:nowrap">${b[0]}–${b[1]}</td><td>${b[3]}</td></tr>`).join('');
+const sels=RUB.map((r,i)=>document.getElementById('r'+i));
+const set=v=>sels.forEach((el,i)=>{el.value=String(v[i]??RUB[i][2])});
+const calc=()=>{const v=sels.map(e=>+e.value),t=v.reduce((a,b)=>a+b,0),b=BANDS.find(b=>t>=b[0]&&t<=b[1]);document.getElementById('tot').textContent=t+' / 36';document.getElementById('band').textContent=b[2];document.getElementById('bar').style.width=(t/36*100)+'%';try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+set(Array.isArray(saved)?saved:RUB.map(r=>r[2]));calc();
+sels.forEach(e=>e.addEventListener('change',calc));
+document.getElementById('resetBtn').addEventListener('click',()=>{set(RUB.map(r=>r[2]));calc()});
+
+const PIT=[['Resulting','Grading a decision by its outcome. Fix: score process and outcome separately.'],['Hindsight edits','Rewriting your reasons after the fact. Fix: lock entries once written, and add notes only at review.'],['Logging only wins','Selective entries inflate every metric. Fix: log every one-way door, whatever the result.'],['Framework theatre','Filling in canvases without making choices. Fix: the opposite test on every line of the one-pager.'],['Single-context skill','Being strong in one bank’s context only. Fix: weekly teardowns across markets such as Singapore, the UAE and India.']];
+document.getElementById('pit').innerHTML=PIT.map(p=>`<article><h3>${p[0]}</h3><p style="color:var(--soft);margin:0">${p[1]}</p></article>`).join('');
+
+const SRC=[['Mintzberg & Waters (1985), Of Strategies, Deliberate and Emergent, Strategic Management Journal','https://onlinelibrary.wiley.com/doi/10.1002/smj.4250060306'],['Rumelt, The perils of bad strategy, McKinsey Quarterly','https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-perils-of-bad-strategy'],['Porter (1996), What Is Strategy?, Harvard Business Review','https://hbr.org/1996/11/what-is-strategy'],['Martin (2014), The Big Lie of Strategic Planning, Harvard Business Review','https://hbr.org/2014/01/the-big-lie-of-strategic-planning'],['Klein (2007), Performing a Project Premortem, Harvard Business Review','https://hbr.org/2007/09/performing-a-project-premortem'],['Amazon Leadership Principles','https://www.amazon.jobs/content/en/our-workplace/leadership-principles'],['Brier score','https://en.wikipedia.org/wiki/Brier_score'],['Good Judgment (Tetlock’s forecasting research)','https://goodjudgment.com/'],['Farnam Street, Decision Journal','https://fs.blog/decision-journal/'],['Learn Wardley Mapping','https://learnwardleymapping.com/']];
+document.getElementById('src').innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('')+'<li>Books: Rumelt, Good Strategy/Bad Strategy; Lafley & Martin, Playing to Win; Helmer, 7 Powers; Tetlock & Gardner, Superforecasting; Duke, Thinking in Bets; Bryar & Carr, Working Backwards (Amazon practices).</li>';
+}
+</script>
+</body>
+</html>
