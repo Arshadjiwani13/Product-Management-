@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toyota Process Power</title>
+<meta name="claude:search" content="A long-form case study of the Toyota Production System explaining how just-in-time, jidoka, heijunka, standardized work, kaizen and the supplier network created process power and cost leadership. Styled like a factory andon board with a drawn TPS house, productivity comparison bars, a causal loop, glossary and linked sources. Also called lean manufacturing case study, Seven Powers process power analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a strategy case study read by a product leader, dense and exact
+   IDEA the factory andon board and the TPS "house" diagram drawn on every Toyota training wall
+   PICTURE the TPS house built in blocks, roof = outcomes, pillars = JIT and jidoka, foundation = stability
+   COLOUR white paper, charcoal andon board, andon green / amber / red as working colours
+   TYPE Archivo wide 800 for display, Archivo for text
+   LAYOUT title band over full-width house; then numbered-free sections, text beside its graphic, stack under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#121418,#eceef1);--mut:light-dark(#4b5160,#a5abb8);--board:#17191e;--line:light-dark(#d9dce2,#2a2e36);--soft:light-dark(#f3f4f6,#181b20);--g:#1f9d55;--y:#e9a800;--r:#d7261e;--gs:light-dark(#e6f5ec,#10261a);--ys:light-dark(#fdf3d6,#2a2410);--rs:light-dark(#fbe4e2,#2d1312)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--board);color:#f1f2f4}
+.top h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:20ch}
+.top p{color:#c9ccd3;max-width:70ch;margin:0 0 10px}
+.lamps{display:flex;gap:10px;margin-bottom:22px}
+.lamps i{width:18px;height:18px;border-radius:50%;display:block}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:1px;background:#2c3038;margin-top:26px;border:1px solid #2c3038}
+.verdict div{background:var(--board);padding:16px 18px}
+.verdict b{display:block;font-stretch:112%;font-size:clamp(26px,3vw,34px);line-height:1.1;white-space:nowrap}
+.verdict span{color:#b9bdc6;font-size:14px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--soft);outline:2px solid var(--g)}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(26px,3.2vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-size:19px;margin:26px 0 6px;line-height:1.25}
+p,li{max-width:72ch}
+.lead{font-size:18px;color:var(--mut)}
+a{color:inherit;text-decoration-color:var(--g);text-underline-offset:3px}
+section{border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+/* the house */
+.house{max-width:1240px;margin:0 auto;display:grid;gap:8px;color:#121418}
+.roof{clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--g);color:#fff;text-align:center;padding:clamp(40px,6vw,70px) 20% 16px}
+.roof b{display:block;font-stretch:112%;font-size:clamp(17px,2.2vw,24px);line-height:1.15}
+.roof span{font-size:clamp(13px,1.4vw,15px)}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.pil{background:#fff;border:3px solid var(--board);padding:14px}
+.pil h4{margin:0 0 6px;font-stretch:112%;font-size:clamp(18px,2vw,22px)}
+.pil ul{margin:0;padding-left:18px;font-size:15px}
+.core{background:var(--ys);color:var(--ink);border:3px dashed var(--y);padding:14px;font-size:15px}
+.core h4{margin:0 0 6px;font-size:18px}
+.base{background:var(--board);color:#eceef1;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:8px 16px;font-size:15px}
+.base b{display:block;color:#fff}
+.ground{background:var(--soft);color:var(--ink);padding:10px 16px;font-size:14.5px;text-align:center;border:1px solid var(--line)}
+@media(max-width:600px){.mid{grid-template-columns:minmax(0,1fr)}.roof{padding:44px 12% 12px}}
+/* rows */
+.bars{display:grid;gap:14px}
+.bar h5{margin:0 0 6px;font-size:15px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14.5px}
+.row .t{height:22px;background:var(--soft);border-radius:3px;overflow:hidden}
+.row .t i{display:block;height:100%}
+.row .v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13.5px;color:var(--mut)}
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;counter-reset:s;margin-top:18px}
+.loop div{position:relative;padding:16px 18px 16px 18px;border-top:6px solid var(--g);background:var(--soft);margin:0 8px 8px 0}
+.loop div:nth-child(2){border-color:var(--y)}.loop div:nth-child(3){border-color:var(--r)}
+.loop b{display:block;font-size:16px;margin-bottom:4px}
+.loop span{font-size:14.5px;color:var(--mut)}
+/* cards / tables */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--bg)}
+.card h4{margin:0 0 6px;font-size:17px}
+.card p,.card li{font-size:15px}
+.card ul{padding-left:18px;margin:6px 0 0}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;margin:0 4px 6px 0;font-weight:600}
+.tg{background:var(--gs);color:light-dark(#0f6b37,#7fd9a6)}.ty{background:var(--ys);color:light-dark(#7a5800,#f3cf6a)}.tr{background:var(--rs);color:light-dark(#a51b15,#f19b95)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl{list-style:none;padding:0;margin:14px 0 0;max-width:none}
+.tl li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:9px 0;border-bottom:1px solid var(--line);max-width:none}
+.tl b.y{font-stretch:112%;font-weight:800;font-size:18px;white-space:nowrap}
+.call{border-left:6px solid var(--r);background:var(--rs);padding:14px 18px;margin:18px 0;max-width:80ch}
+.callg{border-left-color:var(--g);background:var(--gs)}
+.src li{font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.row{grid-template-columns:7em minmax(0,1fr) 4.8em}.tl li{grid-template-columns:4.2em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.lamps i:last-child{animation:blink 2.4s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<div class="lamps" aria-hidden="true"><i style="background:var(--g)"></i><i style="background:var(--y)"></i><i style="background:var(--r)"></i></div>
+<h1>Toyota's cost lead came from a learning system rivals could see but not copy</h1>
+<p>The Toyota Production System (TPS) is the textbook case of what Hamilton Helmer calls <em>Process Power</em>: an organisation-embedded set of routines that lowers cost and raises quality, protected by <em>hysteresis</em>, the decades it takes anyone else to build the same capability, even with the blueprint open in front of them.</p>
+<p>This case study covers the origins, every element of the TPS house, the supplier and people systems, the economic mechanisms behind cost leadership, why imitation failed, where the system broke, and what transfers to payments operations.</p>
+<div class="verdict">
+<div><b>16 vs 31</b><span>Assembly hours per car, Toyota Takaoka vs GM Framingham, 1986 (IMVP)</span></div>
+<div><b>45 vs 130</b><span>Assembly defects per 100 cars, same plants</span></div>
+<div><b>2 hrs vs 2 wks</b><span>Parts inventory on hand, same plants</span></div>
+<div><b>~30 years</b><span>Lag before most Western rivals approached Toyota's plant productivity</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#verdict">Verdict</a><a href="#house">TPS house</a><a href="#history">History</a><a href="#jit">Just-in-time</a><a href="#jidoka">Jidoka</a><a href="#foundation">Foundation</a><a href="#waste">Waste</a><a href="#supply">Suppliers</a><a href="#people">People &amp; management</a><a href="#cost">Cost mechanics</a><a href="#power">Process power</a><a href="#limits">Limits</a><a href="#now">2024–26</a><a href="#payments">For payments</a><a href="#glossary">Glossary</a><a href="#deeper">Go deeper</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="verdict"><div class="wrap two">
+<div>
+<h2>The verdict: process power, not a technique</h2>
+<p class="lead">Toyota did not win on cheaper labour, bigger plants or a secret machine. It built a system in which every abnormality is exposed, solved at root by the people closest to it, and written into a new standard, thousands of times a day, for seventy years.</p>
+<p>Helmer's test for a durable power is a <strong>benefit</strong> (it improves cash flow) plus a <strong>barrier</strong> (competitors cannot arbitrage it away). For TPS:</p>
+<ul>
+<li><strong>Benefit:</strong> lower unit cost (labour hours, inventory, scrap, rework, warranty, floor space, capital per unit) and higher quality at the same time. Toyota broke the assumed trade-off between the two.</li>
+<li><strong>Barrier: hysteresis.</strong> The capability lives in tacit routines, tightly coupled practices, supplier relationships and a management culture. Copying single tools (kanban cards, andon cords) without the whole gives little or negative return. Toyota openly hosted competitors, ran a joint plant with GM (NUMMI) and published its methods; parity still took most rivals decades.</li>
+</ul>
+<p>Helmer notes Process Power is the rarest of his seven powers and Toyota is his canonical example. A useful nuance: cost leadership here is not lowest price. Toyota priced at or near market and took the cost gap as margin, reinvested in quality and in the next round of improvement.</p>
+</div>
+<div>
+<div class="bars" aria-label="IMVP 1986 plant comparison">
+<div class="bar"><h5>Assembly hours per car (quality- and size-adjusted)</h5>
+<div class="row"><span>GM Framingham</span><div class="t"><i style="width:100%;background:var(--r)"></i></div><span class="v">31.0 h</span></div>
+<div class="row"><span>NUMMI (Toyota-run, GM workforce)</span><div class="t"><i style="width:61%;background:var(--y)"></i></div><span class="v">19.0 h</span></div>
+<div class="row"><span>Toyota Takaoka</span><div class="t"><i style="width:52%;background:var(--g)"></i></div><span class="v">16.0 h</span></div>
+</div>
+<div class="bar"><h5>Assembly defects per 100 cars</h5>
+<div class="row"><span>GM Framingham</span><div class="t"><i style="width:100%;background:var(--r)"></i></div><span class="v">130</span></div>
+<div class="row"><span>NUMMI</span><div class="t"><i style="width:35%;background:var(--y)"></i></div><span class="v">45</span></div>
+<div class="row"><span>Toyota Takaoka</span><div class="t"><i style="width:35%;background:var(--g)"></i></div><span class="v">45</span></div>
+</div>
+<div class="bar"><h5>Average parts inventory</h5>
+<div class="row"><span>GM Framingham</span><div class="t"><i style="width:100%;background:var(--r)"></i></div><span class="v">2 weeks</span></div>
+<div class="row"><span>NUMMI</span><div class="t"><i style="width:14%;background:var(--y)"></i></div><span class="v">2 days</span></div>
+<div class="row"><span>Toyota Takaoka</span><div class="t"><i style="width:1.5%;background:var(--g)"></i></div><span class="v">2 hours</span></div>
+</div>
+<p class="note">Source: Womack, Jones &amp; Roos, <em>The Machine That Changed the World</em> (1990), MIT International Motor Vehicle Program, 1986 data. NUMMI is the key result: the same American workforce GM had judged among its worst reached near-Toyota levels under the Toyota system, which isolates the system (not culture or nationality) as the cause.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="house" style="background:var(--soft)"><div class="wrap">
+<h2>The TPS house: every part carries load</h2>
+<p class="lead" style="margin-bottom:22px">Toyota trainers draw TPS as a house because a house fails if any pillar or the foundation is missing. That interdependence is the first reason it resists copying.</p>
+<div class="house">
+<div class="roof"><b>Best quality · lowest cost · shortest lead time</b><span>Highest safety and morale, by eliminating waste</span></div>
+<div class="mid">
+<div class="pil"><h4>Just-in-time</h4><ul><li>Takt time sets the pace</li><li>Continuous one-piece flow</li><li>Pull system and kanban</li><li>Quick changeover (SMED)</li><li>Integrated logistics, milk runs</li></ul></div>
+<div class="core"><h4>Centre: people and teams</h4>Multi-skilled operators, team leaders at a 1:5 ratio, problem solving at the line, PDCA, 5 Whys, suggestion system, genchi genbutsu (go and see), respect for people. The pillars hold up the roof; people are what make the pillars stand.</div>
+<div class="pil"><h4>Jidoka</h4><ul><li>Stop and notify on any abnormality</li><li>Andon cord and boards</li><li>Poka-yoke error proofing</li><li>Separate human work from machine work</li><li>Fix root cause before restart</li></ul></div>
+</div>
+<div class="base"><div><b>Heijunka</b>Levelled volume and mix</div><div><b>Standardized work</b>Takt, sequence, standard WIP</div><div><b>Kaizen</b>Continuous improvement</div><div><b>Stability</b>5S, TPM, robust 4M (man, machine, material, method)</div><div><b>Visual management</b>Abnormal is obvious at a glance</div></div>
+<div class="ground">Philosophy: long-term thinking, even at the expense of short-term financial goals (The Toyota Way, 2001: Continuous Improvement and Respect for People)</div>
+</div>
+</div></section>
+
+<section class="band" id="history"><div class="wrap two">
+<div>
+<h2>Born from scarcity, not abundance</h2>
+<p>Postwar Toyota had no capital for large inventories, a small fragmented home market demanding many models in low volumes, and (after 1950) a near-lifetime employment commitment to its workforce. Ford-style mass production, which assumes long runs, buffers and interchangeable labour, did not fit. TPS was Toyota's answer to those constraints, and constraints that forced the system are the same constraints rivals never faced, which is part of why they never built it.</p>
+<div class="call callg"><strong>Key insight:</strong> Ohno's stated aim was to make the many-models, small-lot problem cheaper than Ford's one-model, big-lot solution. Reducing lot sizes forced quicker changeovers, which forced stable machines, which forced standard work, which surfaced problems: each element was pulled into existence by the one before.</div>
+</div>
+<ol class="tl">
+<li><b class="y">1924</b><span>Sakichi Toyoda's Type G automatic loom stops itself when a thread breaks: the origin of jidoka. Patent rights sold to Platt Brothers (1929) fund the car business.</span></li>
+<li><b class="y">1937</b><span>Toyota Motor Co. founded. Kiichiro Toyoda articulates "just in time": make only what is needed, when needed, in the amount needed.</span></li>
+<li><b class="y">1948–50s</b><span>Taiichi Ohno, running the machine shop, introduces multi-machine handling and pulls from the next process. Ohno later credits US supermarkets as the model for replenishment pull.</span></li>
+<li><b class="y">1950</b><span>Financial crisis, strike, layoffs; Kiichiro resigns. Settlement leads to job-security commitments in exchange for flexibility. Eiji Toyoda studies Ford's Rouge plant and concludes Toyota must find a different path.</span></li>
+<li><b class="y">1950s–60s</b><span>Statistical quality control and TWI training adopted; Deming Prize (1965). Kanban extended plant-wide and to suppliers by the early 1960s. Shigeo Shingo's work cuts large press changeovers from hours to under ten minutes (SMED), reportedly reaching 3 minutes on a 1,000-ton press by 1969.</span></li>
+<li><b class="y">1973</b><span>Oil shock: Toyota recovers faster than peers; Japanese industry starts studying TPS seriously.</span></li>
+<li><b class="y">1978</b><span>Ohno publishes <em>Toyota Production System</em> (English 1988).</span></li>
+<li><b class="y">1984</b><span>NUMMI, the Toyota–GM joint venture in Fremont, California, opens using a rehired union workforce.</span></li>
+<li><b class="y">1990</b><span>MIT's <em>The Machine That Changed the World</em> coins "lean production" and quantifies the gap.</span></li>
+<li><b class="y">2001</b><span>The Toyota Way 2001 codifies the two pillars of culture: Continuous Improvement and Respect for People.</span></li>
+<li><b class="y">2009–10</b><span>Unintended-acceleration recalls (about 9 million vehicles); Akio Toyoda testifies to US Congress. Toyota attributes it partly to growth outpacing people development.</span></li>
+<li><b class="y">2011</b><span>Tōhoku earthquake exposes deep-tier supplier fragility; Toyota builds the RESCUE supplier database and holds strategic semiconductor stock, which helps in the 2021 chip shortage.</span></li>
+<li><b class="y">2015</b><span>TNGA (Toyota New Global Architecture) applies standardisation and platform sharing to design and capex.</span></li>
+<li><b class="y">2023–24</b><span>Certification-testing irregularities at Daihatsu (2023) and at Toyota and other Japanese makers (2024) trigger shipment halts and a governance review.</span></li>
+<li><b class="y">2025–26</b><span>US tariffs cut margins (about ¥0.9 trillion hit in the first half of FY2026); North America returns to profit in H1 FY2027 and full-year operating income guidance is raised to ¥3.9 trillion.</span></li>
+</ol>
+</div></section>
+
+<section class="band" id="jit" style="background:var(--soft)"><div class="wrap">
+<h2>Pillar one, just-in-time: inventory is a symptom, not an asset</h2>
+<p class="lead">JIT is not low inventory as a target. It is a discipline in which inventory is progressively removed so that the problems it hid become visible and must be solved.</p>
+<div class="cards">
+<div class="card"><span class="tag tg">Pace</span><h4>Takt time</h4><p>Available working time ÷ customer demand. 27,000 seconds a shift ÷ 450 cars = one car every 60 seconds. Production runs to demand rhythm, not machine capacity. Over-producing to keep machines busy is the first waste.</p></div>
+<div class="card"><span class="tag tg">Flow</span><h4>Continuous one-piece flow</h4><p>Processes arranged in sequence (often U-shaped cells) so one piece moves at a time. Lead time collapses, defects are caught one unit later instead of one batch later, and floor space and handling shrink.</p></div>
+<div class="card"><span class="tag tg">Pull</span><h4>Pull and supermarkets</h4><p>Where flow is impossible (shared presses, distant suppliers), a small controlled store sits between processes. The downstream process withdraws what it used; the upstream process makes only that. Demand information travels upstream by consumption, not by forecast.</p></div>
+<div class="card"><span class="tag tg">Signal</span><h4>Kanban</h4><p>Card or electronic signal authorising withdrawal or production. Types: withdrawal (move) kanban, production-instruction kanban, signal kanban for batch processes, supplier kanban.</p>
+<p><strong>Ohno's six rules:</strong> (1) downstream withdraws only what it needs; (2) upstream produces only what was withdrawn, in that sequence; (3) no item moves or is made without a kanban; (4) a kanban always travels with the parts; (5) defective parts are never sent on, so quality is 100%; (6) reduce the number of kanban over time to expose problems.</p></div>
+<div class="card"><span class="tag tg">Changeover</span><h4>SMED (single-minute exchange of die)</h4><p>Separate internal setup (machine stopped) from external setup (done while running), convert internal to external, standardise fixtures, eliminate adjustment. Short changeovers make small lots economical, which makes mixed-model levelled production possible. This is the hinge connecting JIT to cost.</p></div>
+<div class="card"><span class="tag tg">Logistics</span><h4>Milk runs and sequenced delivery</h4><p>Frequent small deliveries on fixed routes collecting from several suppliers; sequenced parts arrive in assembly order. Suppliers sit close to plants (Toyota City cluster). Freight per unit can rise; total cost falls because inventory, space and damage fall.</p></div>
+</div>
+<div class="loop" aria-label="Lowering the water level">
+<div><b>Lower the water</b><span>Remove a kanban or cut a buffer: inventory is the water hiding rocks.</span></div>
+<div><b>A rock appears</b><span>A machine stops, a part is late, a defect slips: now the line feels it.</span></div>
+<div><b>Stop and solve</b><span>Andon, team leader responds, 5 Whys to root cause, countermeasure.</span></div>
+<div><b>Standardise</b><span>The fix becomes the new standard work and is shared laterally (yokoten).</span></div>
+<div><b>Repeat</b><span>Lower the water again. The system ratchets cost down permanently.</span></div>
+</div>
+</div></section>
+
+<section class="band" id="jidoka"><div class="wrap two">
+<div>
+<h2>Pillar two, jidoka: build quality in, never inspect it in</h2>
+<p><strong>Jidoka</strong> ("automation with a human touch", autonomation) means machines and people stop the moment something is abnormal, so no defect passes downstream and the root cause is attacked while the evidence is fresh.</p>
+<h3>The four steps</h3>
+<ol><li>Detect the abnormality.</li><li>Stop.</li><li>Fix or correct the immediate condition.</li><li>Investigate the root cause and install a countermeasure.</li></ol>
+<h3>Mechanisms</h3>
+<ul>
+<li><strong>Andon:</strong> any operator pulls a cord; a board lights yellow and the team leader arrives within the takt cycle. If not resolved by the fixed position, the line stops (red). Stopping is praised, not punished.</li>
+<li><strong>Fixed-position stop:</strong> the line halts at the end of the cycle, not mid-operation, protecting quality and safety.</li>
+<li><strong>Poka-yoke:</strong> devices that make errors impossible or obvious (guide pins, sensors that count fasteners, connectors that fit one way).</li>
+<li><strong>Separation of human and machine work:</strong> machines that stop themselves need no watcher, so one operator can run several machines (multi-process handling). This is where the labour saving comes from.</li>
+<li><strong>5 Whys:</strong> ask why until the systemic cause appears; then fix the system, not the person.</li>
+</ul>
+</div>
+<div>
+<h3>Why stopping the line lowers cost</h3>
+<table class="stack"><thead><tr><th>Where a defect is found</th><th>Relative cost (typical order of magnitude)</th></tr></thead><tbody>
+<tr><td>At the station that made it</td><td>1× (seconds of rework)</td></tr>
+<tr><td>End-of-line inspection</td><td>about 10× (teardown, rework area, re-test)</td></tr>
+<tr><td>At the dealer before sale</td><td>about 100×</td></tr>
+<tr><td>In the field (warranty, recall)</td><td>1,000× or more, plus brand damage</td></tr>
+</tbody></table>
+<p class="note">The multipliers are the widely used rule of ten in quality economics, not Toyota-specific measurements.</p>
+<div class="call">Mass producers of the 1980s kept lines running at all costs and fixed defects in large rework areas at the end of the line; MIT found some Western plants devoting about a fifth of floor space and a quarter of hours to rework. Toyota's lines stopped more often at first and far less over time, because each stop removed a cause permanently.</div>
+<p>Jidoka also makes the pull system safe: with almost no buffer, a defect would starve the next process, so zero-defect discipline is not a nice-to-have but a structural requirement. JIT and jidoka are complements, not alternatives.</p>
+</div>
+</div></section>
+
+<section class="band" id="foundation" style="background:var(--soft)"><div class="wrap">
+<h2>The foundation: stability, levelling and standards come before speed</h2>
+<div class="cards">
+<div class="card"><span class="tag ty">Heijunka</span><h4>Levelled production</h4><p>Level both volume and mix: instead of AAAA BBBB CC, build ABACABAB. Upstream processes and suppliers then see a smooth, predictable demand, so they need less capacity and inventory sized for peaks. The heijunka box (levelling post) schedules kanban in fixed pitch increments. Without heijunka, pull amplifies variability (bullwhip) and JIT collapses.</p></div>
+<div class="card"><span class="tag ty">Standard</span><h4>Standardized work</h4><p>Three elements: takt time, work sequence and standard in-process stock. Documented on the process capacity sheet, standardized work combination table and standardized work chart. Ohno: without standards there can be no kaizen. The standard is the current best known method and the baseline against which an abnormality is defined.</p></div>
+<div class="card"><span class="tag ty">Kaizen</span><h4>Continuous improvement</h4><p>Daily small improvements by work teams (point kaizen), focused events (jishuken), and system-level flow kaizen. Driven by PDCA. Improvement time is designed into the job; team leaders cover the line so members can solve problems.</p></div>
+<div class="card"><span class="tag ty">Muri / mura</span><h4>Stability of the 4Ms</h4><p>Man, machine, material, method must be stable before flow is tightened. TPM (total productive maintenance) raises machine availability; 5S (sort, set in order, shine, standardise, sustain) makes abnormal conditions visible.</p></div>
+<div class="card"><span class="tag ty">Visual</span><h4>Visual management</h4><p>Production-control boards (hour-by-hour plan vs actual), marked floor locations, kanban posts, andon. Anyone can see whether the process is normal in seconds, which shortens response time and makes the standard self-enforcing.</p></div>
+<div class="card"><span class="tag ty">Philosophy</span><h4>Long-term thinking</h4><p>Liker's first Toyota Way principle. Decisions such as keeping excess employees during downturns for training and kaizen, or slow, deliberate plant start-ups, sacrifice short-term profit for capability. This is hard for a quarterly-reporting competitor to copy.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="waste"><div class="wrap two">
+<div>
+<h2>Three enemies: muda, mura, muri</h2>
+<p><strong>Muda</strong> is non-value-adding activity. <strong>Mura</strong> is unevenness (which creates muda). <strong>Muri</strong> is overburden on people or machines (which causes breakdowns and defects). Western lean adoption often attacks only muda; Toyota treats mura as the upstream cause, which is why heijunka sits in the foundation.</p>
+<p>Value-adding time in a typical traditional factory is often below 5% of total lead time. TPS attacks the other 95%, not the value-adding work itself.</p>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Ohno's seven wastes</th><th>Example in auto assembly</th><th>Cost it creates</th></tr></thead><tbody>
+<tr><td>Overproduction (worst)</td><td>Building ahead of demand to keep machines busy</td><td>Inventory, space, hides all other wastes</td></tr>
+<tr><td>Waiting</td><td>Operator watching an automatic machine</td><td>Paid labour without output</td></tr>
+<tr><td>Transport</td><td>Forklifting parts to and from a warehouse</td><td>Handling labour, damage, equipment</td></tr>
+<tr><td>Over-processing</td><td>Tighter tolerance or extra polishing than the customer values</td><td>Machine time, tooling</td></tr>
+<tr><td>Inventory</td><td>Weeks of parts at the line side</td><td>Working capital, obsolescence, hidden defects</td></tr>
+<tr><td>Motion</td><td>Walking and reaching for tools</td><td>Seconds per cycle × millions of cycles</td></tr>
+<tr><td>Defects</td><td>Rework, scrap, warranty</td><td>Direct cost, lost capacity, brand</td></tr>
+<tr><td>Unused talent (Western addition)</td><td>Workers not asked to improve the process</td><td>Lost ideas; Toyota treats this as central</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="supply" style="background:var(--soft)"><div class="wrap two">
+<div>
+<h2>The extended enterprise: suppliers are part of the system</h2>
+<p>Roughly 70% or more of a car's cost is bought-in parts, so a plant-only TPS would capture a minority of the cost advantage. Toyota extended the system across its supplier base.</p>
+<ul>
+<li><strong>Kyōhōkai supplier associations</strong> and voluntary study groups share TPS practice among suppliers.</li>
+<li><strong>Operations Management Consulting Division</strong> and in the US the Toyota Supplier Support Center send TPS experts into supplier plants free or at low cost.</li>
+<li><strong>Target costing:</strong> start from market price minus target margin, then work back to allowable cost per component; suppliers join design early (guest engineers, VA/VE) to hit it.</li>
+<li><strong>Annual cost-down with shared gains:</strong> suppliers that find savings keep part of them for a period, so improvement pays both sides.</li>
+<li><strong>Long-term relationships and two or more sources per part family,</strong> combining trust with competition.</li>
+<li><strong>Knowledge-sharing network:</strong> Dyer &amp; Nobeoka (2000) showed Toyota's network created rules that let suppliers share know-how without free-rider problems, and that supplier productivity rose faster after joining it.</li>
+</ul>
+</div>
+<div>
+<div class="call callg"><strong>Why this is a barrier:</strong> a rival can copy a plant layout in a year. It cannot copy a network of hundreds of suppliers that have trusted, trained and co-designed with one buyer for decades. Relational capital is accumulated, not bought.</div>
+<h3>Trade-offs Toyota accepted</h3>
+<ul><li>Geographic concentration near plants raises exposure to regional disasters (2011 earthquake, 1997 Aisin fire). The Aisin brake-valve fire showed the network's strength: about 200 firms re-created production in days.</li><li>Single-sourcing of specific parts within a family; post-2011 Toyota mapped tiers deeply and added strategic stock for critical items such as chips, a deliberate departure from pure JIT.</li><li>Higher dependence on supplier goodwill, which governance failures can erode.</li></ul>
+</div>
+</div></section>
+
+<section class="band" id="people"><div class="wrap">
+<h2>People and management: the hidden half of TPS</h2>
+<p class="lead">Spear and Bowen's HBR study (1999) concluded that the tools are visible outputs of tacit rules that Toyota never fully wrote down. Those rules, and the management system that teaches them, are the core of the process power.</p>
+<div class="cards">
+<div class="card"><h4>Spear &amp; Bowen's four rules</h4><ol><li>All work is highly specified as to content, sequence, timing and outcome.</li><li>Every customer–supplier connection is direct and gives an unambiguous yes or no for requests and responses.</li><li>The pathway for every product and service is simple and direct.</li><li>Any improvement is made by the scientific method, under a teacher, at the lowest possible level of the organisation.</li></ol><p>Each rule has built-in tests, so the work itself signals problems immediately. This turns the factory into a continuous experiment.</p></div>
+<div class="card"><h4>Team structure</h4><ul><li>Team members (about 5) under a team leader who does not run a station full-time; he or she answers andon calls, covers absences, trains and leads kaizen.</li><li>Group leaders over several teams.</li><li>Job rotation for skill and ergonomics; multi-skilling matrices.</li><li>Job security tied to flexibility: improvement cannot cost team members their jobs.</li></ul></div>
+<div class="card"><h4>Problem solving and planning</h4><ul><li><strong>Genchi genbutsu:</strong> go and see the actual place and thing.</li><li><strong>A3 reports:</strong> one sheet: background, current condition, root cause, countermeasures, plan, follow-up.</li><li><strong>Hoshin kanri:</strong> policy deployment that cascades a few targets by catchball between levels.</li><li><strong>Nemawashi:</strong> consensus building before decisions, slow decision, fast execution.</li><li><strong>Yokoten:</strong> lateral spread of a proven countermeasure.</li></ul></div>
+<div class="card"><h4>Leaders as teachers</h4><p>Managers are evaluated on developing people who solve problems, not on firefighting. Learning is by doing under a sensei, often lasting years. This is the slowest part to copy and the reason transplants are staffed with Japanese coordinators for long periods.</p></div>
+<div class="card"><h4>Product development</h4><ul><li>Chief engineer (shusa) system with end-to-end vehicle responsibility.</li><li>Set-based concurrent engineering: explore several solutions and narrow late.</li><li>Obeya ("big room") for visual cross-functional coordination.</li><li>Design for manufacturing and TNGA modular platforms cut capex and variety cost.</li></ul></div>
+<div class="card"><h4>Suggestion system</h4><p>Toyota's creative idea suggestion system historically generated suggestions in the hundreds of thousands per year with very high implementation rates. Individual savings are small; the value is millions of incremental fixes and a workforce trained to see waste.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="cost" style="background:var(--soft)"><div class="wrap two">
+<div>
+<h2>How TPS turns into cost leadership</h2>
+<p class="lead">The advantage is not one line item. It is a lower cost in almost every line, compounding each year.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Cost line</th><th>TPS mechanism</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Direct labour</td><td>Standardized work, multi-machine handling, motion waste removal</td><td>Fewer hours per vehicle (16 vs 31 in 1986)</td></tr>
+<tr><td>Quality cost</td><td>Jidoka, poka-yoke, stop-and-fix</td><td>Less rework area, scrap, warranty; higher first-pass yield</td></tr>
+<tr><td>Working capital</td><td>JIT, kanban, small lots</td><td>Hours of parts not weeks; high inventory turns free cash</td></tr>
+<tr><td>Capital and space</td><td>Flow cells, no warehouses or rework bays, flexible mixed-model lines</td><td>Smaller plants per unit of output; lower breakeven volume</td></tr>
+<tr><td>Changeover and variety</td><td>SMED, heijunka</td><td>Many models economically on one line; less dedicated equipment</td></tr>
+<tr><td>Purchased parts</td><td>Supplier development, target costing, VA/VE</td><td>Cost-down shared across the network</td></tr>
+<tr><td>Overhead</td><td>Visual management, team leaders instead of layers of inspectors and expediters</td><td>Fewer indirect staff per unit</td></tr>
+<tr><td>Development</td><td>Chief engineer, set-based design, platforms (TNGA)</td><td>Shorter programmes, shared parts, lower capex per model</td></tr>
+<tr><td>Brand and residuals</td><td>Reliability from built-in quality</td><td>Higher resale values support price without discounting</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>The compounding effect</h3>
+<p>Toyota's annual earnings bridges itemise <em>cost reduction efforts</em> as a standing profit driver, separate from volume, mix and currency. The mechanism behind it (genka kaizen, annual cost improvement) is TPS applied to cost every year. A competitor that closes a 20% gap once still faces a target that keeps moving.</p>
+<h3>Recent financial picture</h3>
+<table><thead><tr><th>Period</th><th style="text-align:right">Operating income</th><th style="text-align:right">Margin</th></tr></thead><tbody>
+<tr><td>FY2025 (Apr 2024–Mar 2025)</td><td class="n">about ¥4.8 tn</td><td class="n">about 10%</td></tr>
+<tr><td>H1 FY2026 (Apr–Sep 2025)</td><td class="n">¥2.01 tn</td><td class="n">7.2%</td></tr>
+<tr><td>H1 FY2027 (Apr–Sep 2026)</td><td class="n">¥2.19 tn</td><td class="n">about 8.1%</td></tr>
+<tr><td>FY2027 full-year guidance</td><td class="n">¥3.9 tn</td><td class="n">n/a</td></tr>
+</tbody></table>
+<p class="note">H1 figures from Toyota's November 2025 and November 2026 releases and coverage (see sources); FY2025 is approximate. The 2025 tariff shock (about ¥0.9 tn in H1 FY2026) shows that process power protects unit cost, not exposure to trade policy or currency.</p>
+<div class="call callg">Toyota today also benefits from scale (about 10 million vehicles a year) and a hybrid technology lead. Disentangling TPS from those powers in current margins is not possible from public data; the 1980s plant studies are the cleanest evidence of TPS alone.</div>
+</div>
+</div></section>
+
+<section class="band" id="power"><div class="wrap">
+<h2>Why rivals failed to copy it: the anatomy of hysteresis</h2>
+<div class="two">
+<div>
+<ul>
+<li><strong>Tacit knowledge.</strong> The rules are learned by doing under a teacher. Documents describe outputs (cards, cords); the judgement that decides when and how lives in people.</li>
+<li><strong>Complementarity.</strong> Practices pay off only together (Milgrom &amp; Roberts' theory of complementarities; Rivkin's work on complexity as a barrier to imitation). Low inventory without jidoka starves lines; andon without team leaders creates chaos; kaizen without job security produces no ideas. Partial copying can lower performance, which discourages the copier.</li>
+<li><strong>Causal ambiguity.</strong> Visitors saw tools and missed the management system, so they imported tools.</li>
+<li><strong>Path dependence.</strong> Toyota's capability was built over decades of small experiments. Fujimoto calls this evolutionary learning capability: the ability to turn chance events into routines.</li>
+<li><strong>Organisational antibodies.</strong> In incumbents, middle management power, union-management mistrust, quarterly targets and incentive systems that reward volume over quality reject the system.</li>
+<li><strong>A moving target.</strong> By the time a rival reached Toyota's 1990 level, Toyota had moved on.</li>
+</ul>
+</div>
+<div>
+<div class="call"><strong>The NUMMI paradox.</strong> GM had a plant inside its own company running TPS with its own workforce from 1984. It sent hundreds of managers there. Yet the practices largely failed to spread to other GM plants, because those plants' management systems, incentives and labour relations rejected them. The plant closed in 2010. NUMMI is the cleanest natural experiment proving the barrier is organisational, not informational.</div>
+<h3>Helmer's seven powers applied to Toyota</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Power</th><th>Present at Toyota?</th></tr></thead><tbody>
+<tr><td>Process power</td><td>Primary. TPS cost and quality, hysteresis barrier</td></tr>
+<tr><td>Scale economies</td><td>Yes today; not in the 1950s–70s when TPS was built while subscale</td></tr>
+<tr><td>Counter-positioning</td><td>Partly: copying TPS required incumbents to devalue their own mass-production assets, management roles and labour models</td></tr>
+<tr><td>Branding</td><td>Yes, a consequence of TPS reliability</td></tr>
+<tr><td>Cornered resource</td><td>Arguably the supplier network and trained people</td></tr>
+<tr><td>Switching costs</td><td>Weak in car buying</td></tr>
+<tr><td>Network economies</td><td>Weak</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="limits" style="background:var(--soft)"><div class="wrap">
+<h2>Where the system broke, and what that teaches</h2>
+<div class="cards">
+<div class="card"><span class="tag tr">2009–10</span><h4>Recalls</h4><p>Rapid global growth stretched the people-development system that TPS depends on. Toyota's own diagnosis pointed to growth outpacing its ability to develop people and to listen to customers. Process power decays when the teaching chain thins.</p></div>
+<div class="card"><span class="tag tr">2011</span><h4>Supply chain fragility</h4><p>Lean buffers plus concentrated geography meant a single disaster halted output for months. Response: tier mapping (RESCUE), regional dispersion, strategic stock for long-lead parts. Lean is optimised for normal variability, not for black swans.</p></div>
+<div class="card"><span class="tag tr">2023–24</span><h4>Certification irregularities</h4><p>Testing misconduct at Daihatsu and irregularities at Toyota undercut the claim that standards are always followed. Schedule pressure on standards is a failure mode of any system that relies on honesty about abnormalities.</p></div>
+<div class="card"><span class="tag tr">Diffusion</span><h4>Erosion of relative advantage</h4><p>After 1990 lean spread across the industry (Honda, Hyundai, Ford's later turnaround, suppliers). Absolute TPS performance remains strong; the relative gap is much smaller than in 1986. Process power is durable, not permanent.</p></div>
+<div class="card"><span class="tag tr">Technology</span><h4>Software and EV transition</h4><p>TPS is optimised for high-volume physical assembly with stable designs. Software-defined vehicles, batteries and gigacasting change where cost sits. Whether Toyota's learning system adapts as well to software as to stamping is the open strategic question.</p></div>
+<div class="card"><span class="tag tr">Misuse</span><h4>Lean as cost-cutting</h4><p>Outside Toyota, lean is often used for headcount cuts. That destroys the job-security trust that kaizen requires and is the most common reason lean programmes fail.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="now"><div class="wrap two">
+<div>
+<h2>2024–26: what is current</h2>
+<ul>
+<li>H1 FY2027 (April–September 2026): revenue ¥26.96 tn (+9.5%), operating income ¥2.19 tn (+9.2%), margin about 8.1%; full-year operating income guidance raised to ¥3.9 tn from ¥3.4 tn as North America returned to profit.</li>
+<li>H1 FY2026 (April–September 2025): operating income fell 18.6% to ¥2.01 tn, with US tariffs costing about ¥0.9 tn.</li>
+<li>Toyota continues to describe TPS on its corporate site with the same two pillars, just-in-time and jidoka, and positions it as the base for its work in electrification and software.</li>
+<li>Governance reforms followed the 2024 certification findings; the lesson for TPS students is that the culture of reporting abnormalities must reach compliance, not only the line.</li>
+</ul>
+</div>
+<div class="call callg"><strong>Interpretation:</strong> margins compressed under tariffs but Toyota stayed solidly profitable while absorbing a near-trillion-yen external shock, and recovered within a year. That resilience, through cost-reduction efforts and production flexibility, is the modern signature of process power.</div>
+</div></section>
+
+<section class="band" id="payments" style="background:var(--soft)"><div class="wrap">
+<h2>Translating TPS to payments operations and product</h2>
+<p class="lead">Payment flows are production lines for information: each message moves through validation, screening, routing, clearing and settlement. The TPS mapping is direct and is how several leading banks frame straight-through-processing programmes.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>TPS element</th><th>Payments equivalent</th><th>Practical application</th></tr></thead><tbody>
+<tr><td>One-piece flow</td><td>Real-time, message-by-message processing</td><td>RTP schemes (FAST in Singapore, Aani in UAE, Fawran in Qatar) replace batch cycles; queue time is the waste to attack</td></tr>
+<tr><td>Jidoka</td><td>Automated stop on exceptions</td><td>Sanctions or fraud hits stop the item, not the batch; root-cause recurring false positives instead of adding reviewers</td></tr>
+<tr><td>Poka-yoke</td><td>Validation at capture</td><td>Structured ISO 20022 fields, IBAN check digits, proxy (PayNow, mobile alias) lookup and confirmation-of-payee before submission</td></tr>
+<tr><td>Andon</td><td>Real-time alerting with owner and response time</td><td>Repair-queue thresholds that page a named owner; stop-the-release on SLA breach</td></tr>
+<tr><td>Kanban / WIP limits</td><td>Limits on repair and investigation queues</td><td>Cap open exceptions per team; new work pulled only when capacity frees</td></tr>
+<tr><td>Heijunka</td><td>Levelling load</td><td>Smooth cut-off peaks, stagger bulk-file processing, level release trains</td></tr>
+<tr><td>Standardized work</td><td>Runbooks and repair standards</td><td>One documented best method per exception type, updated after each root cause</td></tr>
+<tr><td>5 Whys and A3</td><td>Incident post-mortems</td><td>Blameless, systemic fixes; track repeat-incident rate as the KPI</td></tr>
+<tr><td>Supplier development</td><td>Correspondent banks and PSP partners</td><td>Share data-quality scorecards with correspondents to cut returns and repairs</td></tr>
+<tr><td>Seven wastes</td><td>Manual repair, re-keying, investigations, duplicate checks</td><td>Value-stream map a cross-border payment from initiation to credit and measure touch time vs lead time</td></tr>
+</tbody></table></div>
+<p class="note">Regulatory context worth pairing with this lens: MAS Technology Risk Management Guidelines and the CBUAE's payment system regulations both expect operational resilience; TPS-style stop-and-fix supports that, but buffers for resilience (as Toyota learned in 2011) must be designed in deliberately.</p>
+</div></section>
+
+<section class="band" id="glossary"><div class="wrap">
+<h2>Glossary of TPS terms</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Andon</td><td>Signal (cord, button, light board) to call for help or stop the line</td></tr>
+<tr><td>A3</td><td>One-page problem-solving and proposal report</td></tr>
+<tr><td>Chaku-chaku</td><td>Load-load: operator moves through a cell loading machines that unload themselves</td></tr>
+<tr><td>Genba / gemba</td><td>The actual place where value is created</td></tr>
+<tr><td>Genchi genbutsu</td><td>Go and see for yourself</td></tr>
+<tr><td>Genka kaizen</td><td>Cost improvement on current products</td></tr>
+<tr><td>Hansei</td><td>Deep reflection on mistakes</td></tr>
+<tr><td>Heijunka</td><td>Levelling of production volume and mix</td></tr>
+<tr><td>Hoshin kanri</td><td>Policy deployment and goal cascading</td></tr>
+<tr><td>Jidoka</td><td>Autonomation: stop on abnormality, build in quality</td></tr>
+<tr><td>Jishuken</td><td>Autonomous study group, often management-led improvement workshop</td></tr>
+<tr><td>Just-in-time</td><td>Making only what is needed, when needed, in the amount needed</td></tr>
+<tr><td>Kaizen</td><td>Continuous improvement</td></tr>
+<tr><td>Kanban</td><td>Signal card authorising production or withdrawal</td></tr>
+<tr><td>Muda, mura, muri</td><td>Waste, unevenness, overburden</td></tr>
+<tr><td>Nemawashi</td><td>Building consensus before a decision</td></tr>
+<tr><td>Obeya</td><td>Big room for visual cross-functional project management</td></tr>
+<tr><td>Poka-yoke</td><td>Error proofing</td></tr>
+<tr><td>Shusa</td><td>Chief engineer with end-to-end product responsibility</td></tr>
+<tr><td>SMED</td><td>Single-minute exchange of die: changeover under 10 minutes</td></tr>
+<tr><td>Takt time</td><td>Available time divided by customer demand</td></tr>
+<tr><td>TNGA</td><td>Toyota New Global Architecture, modular platform strategy</td></tr>
+<tr><td>Yokoten</td><td>Horizontal deployment of a proven practice</td></tr>
+<tr><td>5S</td><td>Seiri, seiton, seiso, seiketsu, shitsuke: sort, set in order, shine, standardise, sustain</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="deeper"><div class="wrap two">
+<div>
+<h2>Where much more depth exists</h2>
+<ul>
+<li>Kanban quantity formula and how Toyota sets and lowers the number of cards.</li>
+<li>Heijunka box design and pitch calculation for mixed-model lines.</li>
+<li>Quantitative evidence on supplier productivity in the Dyer–Nobeoka network.</li>
+<li>Toyota's product development system (Morgan &amp; Liker), arguably a larger cost lever than the plant.</li>
+<li>Toyota Kata (Rother): the improvement and coaching routines that make the learning system teachable.</li>
+<li>Comparing TPS with Honda, Hyundai and Tesla production philosophies.</li>
+<li>Lean in financial services: value-stream mapping of cross-border payment repair, with ISO 20022 data-quality metrics.</li>
+</ul>
+</div>
+<div class="call"><strong>Caveats on the data:</strong> IMVP figures are from the 1980s and adjusted for vehicle size and options; modern plant-level productivity data is not published comparably. Some widely repeated TPS figures (suggestion counts, changeover times) come from practitioner literature rather than audited data and are labelled approximate here.</div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ol class="src">
+<li>Toyota Motor Corporation, Toyota Production System (official): <a href="https://global.toyota/en/company/vision-and-philosophy/production-system/">global.toyota/en/company/vision-and-philosophy/production-system</a></li>
+<li>Toyota Europe, Toyota Production System: <a href="https://www.toyota-europe.com/about-us/toyota-vision-and-philosophy/toyota-production-system">toyota-europe.com</a></li>
+<li>Toyota UK Magazine, Jidoka guide: <a href="https://mag.toyota.co.uk/jidoka-toyota-production-system/">mag.toyota.co.uk/jidoka-toyota-production-system</a></li>
+<li>Toyota, 75-year history: <a href="https://www.toyota-global.com/company/history_of_toyota/75years/text/">toyota-global.com/company/history_of_toyota/75years</a></li>
+<li>Spear, S. &amp; Bowen, H.K. (1999), Decoding the DNA of the Toyota Production System, Harvard Business Review: <a href="https://hbr.org/1999/09/decoding-the-dna-of-the-toyota-production-system">hbr.org</a></li>
+<li>Helmer, H. (2016), 7 Powers: The Foundations of Business Strategy: <a href="https://7powers.com/">7powers.com</a></li>
+<li>Womack, Jones &amp; Roos (1990), The Machine That Changed the World: <a href="https://en.wikipedia.org/wiki/The_Machine_That_Changed_the_World_(book)">overview</a></li>
+<li>Ohno, T. (1988), Toyota Production System: Beyond Large-Scale Production; background on Ohno: <a href="https://en.wikipedia.org/wiki/Taiichi_Ohno">wikipedia.org/wiki/Taiichi_Ohno</a></li>
+<li>Shingo, S., SMED: <a href="https://en.wikipedia.org/wiki/Single-minute_exchange_of_die">wikipedia.org/wiki/Single-minute_exchange_of_die</a></li>
+<li>Liker, J. (2004), The Toyota Way: <a href="https://en.wikipedia.org/wiki/The_Toyota_Way">wikipedia.org/wiki/The_Toyota_Way</a></li>
+<li>Dyer, J. &amp; Nobeoka, K. (2000), Creating and managing a high-performance knowledge-sharing network: the Toyota case, Strategic Management Journal 21(3): <a href="https://doi.org/10.1002/(SICI)1097-0266(200003)21:3%3C345::AID-SMJ96%3E3.0.CO;2-N">doi.org</a></li>
+<li>This American Life, NUMMI 2015: <a href="https://www.thisamericanlife.org/561/nummi-2015">thisamericanlife.org/561/nummi-2015</a></li>
+<li>NUMMI background: <a href="https://en.wikipedia.org/wiki/NUMMI">wikipedia.org/wiki/NUMMI</a></li>
+<li>2009–11 recalls: <a href="https://en.wikipedia.org/wiki/2009%E2%80%932011_Toyota_vehicle_recalls">wikipedia.org</a></li>
+<li>Toyota, April–September 2026 financial results: <a href="https://pressroom.toyota.com/tmc-announces-april-through-september-2026-financial-results/">pressroom.toyota.com</a></li>
+<li>Toyota, FY2026 Q2 financial summary (PDF): <a href="https://global.toyota/pages/global_toyota/ir/financial-results/2026_2q_summary_en.pdf">global.toyota</a></li>
+<li>MarkLines, H1 FY2026 operating income down 18.6%: <a href="https://www.marklines.com/en/news/335348">marklines.com</a></li>
+<li>Panabee, Toyota H1 2026 earnings (margin estimate): <a href="https://www.panabee.com/news/toyota-earnings-h1-2026">panabee.com</a></li>
+<li>Credence Research, Toyota raises operating income forecast to ¥3.9 tn: <a href="https://www.credenceresearch.com/news/toyota-raises-operating-income-forecast-north-america-profit-robotics">credenceresearch.com</a></li>
+<li>Toyota investor relations: <a href="https://global.toyota/en/ir/">global.toyota/en/ir</a></li>
+</ol>
+<footer><p>Prepared 9 December 2026. Financial figures are as reported in the sources above; items marked "about" are rounded or approximate.</p></footer>
+</div></section>
+
+</body>
+</html>
