@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT vs Claude Strategy</title>
+<meta name="claude:search" content="A strategy case study comparing OpenAI (ChatGPT) and Anthropic (Claude): shared origins, the 2022 fork, and how one became a consumer platform and infrastructure company while the other became an enterprise, developer and safety-branded model company. Includes a divergence timeline, side-by-side metrics bars, strategy cascade tables, Seven Powers analysis, risks, scenarios and linked sources. Also called a competitive analysis or differentiation case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a competitive strategy case study for a product leader; dense, sourced, even-handed
+   IDEA a lab poster: one shared trunk that forks into two roads, results as small multiples on a shared scale
+   PICTURE the fork: shared origin band, then two lanes of milestones diverging; below, paired bars on one scale
+   COLOUR oxford blue band, white panels; OpenAI series blue #2f6bff, Anthropic series magenta #e0115f
+   TYPE Red Hat Display 800 + Red Hat Text
+   LAYOUT title band with verdict figures; fork full width beneath; then sections text-beside-table; stack under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1433,#e9edf7);--mut:light-dark(#4a5470,#a9b2cc);--band:#0b1f4b;--line:light-dark(#d8dded,#1f2c55);--soft:light-dark(#f2f4fa,#0d1734);--oa:#2f6bff;--an:#e0115f;--oas:light-dark(#e6edff,#0f1f52);--ans:light-dark(#fde6ee,#3a0c22)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.top{background:var(--band);color:#eef2fb}
+.top h1{font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;max-width:22ch}
+.top p{color:#c4cde4;max-width:72ch;margin:0 0 10px}
+.disc{border:1px solid #3a4f86;border-radius:8px;padding:10px 14px;font-size:14.5px;color:#dfe5f5;max-width:90ch;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:1px;background:#2a3d72;border:1px solid #2a3d72;margin-top:24px}
+.figs div{background:var(--band);padding:14px 16px}
+.figs b{display:block;font-family:"Red Hat Display";font-size:clamp(22px,2.6vw,30px);line-height:1.15;white-space:nowrap}
+.figs span{font-size:14px;color:#b6c0da}
+.oa{color:#8fb0ff}.an{color:#ff6b9d}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--soft);outline:2px solid var(--oa)}
+h2{font-weight:800;font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 14px}
+h3{font-size:19px;margin:24px 0 6px;line-height:1.25}
+p,li{max-width:72ch}
+.lead{font-size:18px;color:var(--mut)}
+a{color:inherit;text-decoration-color:var(--oa);text-underline-offset:3px}
+section{border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+/* fork */
+.trunk{background:var(--soft);border:1px solid var(--line);border-radius:10px 10px 0 0;padding:16px 18px}
+.trunk h3{margin:0 0 6px}
+.trunk ul{margin:0;padding-left:18px;columns:2 18em;column-gap:32px;font-size:15px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-top:0}
+.lane{padding:16px 18px 18px}
+.lane.l1{background:var(--oas);border-right:1px solid var(--line)}
+.lane.l2{background:var(--ans)}
+.lane h3{margin:0 0 10px;font-size:20px}
+.lane h3 i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.ms{list-style:none;margin:0;padding:0}
+.ms li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:15px;max-width:none}
+.ms b{font-family:"Red Hat Display";white-space:nowrap}
+.forkline{height:28px;position:relative;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.forkline::before{content:"";position:absolute;left:50%;top:0;height:100%;border-left:3px solid var(--ink)}
+.forkline::after{content:"November 2022: ChatGPT launches and the roads diverge";position:absolute;left:calc(50% + 10px);top:4px;font-size:13.5px;color:var(--mut);white-space:nowrap}
+@media(max-width:640px){.split{grid-template-columns:minmax(0,1fr)}.lane.l1{border-right:0;border-bottom:1px solid var(--line)}.forkline::after{content:"Nov 2022: the fork";}}
+/* bars */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(19em,1fr));gap:18px 32px;margin-top:10px}
+.pair h4{margin:0 0 6px;font-size:15.5px}
+.row{display:grid;grid-template-columns:6.2em minmax(0,1fr) 6.4em;gap:10px;align-items:center;font-size:14.5px;margin-bottom:5px}
+.t{height:20px;background:var(--soft);border-radius:3px;overflow:hidden}
+.t i{display:block;height:100%}
+.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:13.5px;color:var(--mut)}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+th.o{color:var(--oa)}th.a{color:var(--an)}
+td:first-child{font-weight:600}
+.call{border-left:6px solid var(--oa);background:var(--oas);padding:14px 18px;margin:18px 0;max-width:84ch}
+.call.m{border-left-color:var(--an);background:var(--ans)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:14px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h4{margin:0 0 6px;font-size:17px;font-family:"Red Hat Display"}
+.card p,.card li{font-size:15px}
+.card ul{padding-left:18px;margin:6px 0 0}
+.card.o{border-top:5px solid var(--oa)}.card.a{border-top:5px solid var(--an)}
+.src li{font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:12.5px;font-weight:600}.stack td:empty{display:none}.row{grid-template-columns:5.4em minmax(0,1fr) 5.6em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+<h1>Same origin, opposite bets: OpenAI built a consumer empire, Anthropic built a work engine</h1>
+<p>Both labs came from the same research lineage, the same mission language and the same first product: a chat assistant on a frontier model. By late 2026 OpenAI is a consumer platform, ad business, device maker and infrastructure developer with about 1.2 billion weekly users. Anthropic is an enterprise and developer company that leads enterprise model spend, built its growth on coding agents, refuses advertising and sells through every major cloud.</p>
+<p>The divergence is a deliberate differentiation story: different answers to who the customer is, how the product makes money, and what trust means.</p>
+<div class="figs">
+<div><b><span class="oa">~1.2 bn</span></b><span>ChatGPT weekly users (late 2026)</span></div>
+<div><b><span class="an">55%</span> vs <span class="oa">31%</span></b><span>Enterprise LLM API spend share, Anthropic vs OpenAI (Menlo, 2026)</span></div>
+<div><b><span class="an">$965 bn</span> / <span class="oa">$852 bn</span></b><span>Last private valuations (May / Mar 2026)</span></div>
+<div><b><span class="oa">Ads</span> vs <span class="an">no ads</span></b><span>The clearest public signal of opposite business models</span></div>
+</div>
+<p class="disc"><strong>Conflict of interest:</strong> this report was written by Claude, an Anthropic model. To offset that, figures come from third-party reporting and each company's own announcements, risks are given for both sides, and contested numbers are flagged. Menlo Ventures, the source of the market-share data, is an Anthropic investor. Run-rate figures are annualised monthly revenue, not audited revenue. Data current to early December 2026.</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#fork">The fork</a><a href="#numbers">By the numbers</a><a href="#cascade">Strategy cascade</a><a href="#openai">OpenAI's strategy</a><a href="#anthropic">Anthropic's strategy</a><a href="#why">Why they diverged</a><a href="#powers">Seven Powers</a><a href="#risks">Risks</a><a href="#payments">Fintech lens</a><a href="#scenarios">Scenarios</a><a href="#lessons">PM lessons</a><a href="#deeper">Go deeper</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="fork"><div class="wrap">
+<h2>The fork: one trunk, two roads</h2>
+<p class="lead" style="margin-bottom:18px">The founders of Anthropic left OpenAI in 2020–21. Until ChatGPT went viral, the two looked like versions of the same company. After it, each doubled down on a different customer.</p>
+<div class="trunk">
+<h3>Shared trunk, 2015–2022</h3>
+<ul>
+<li>OpenAI founded December 2015 as a non-profit research lab to ensure AGI benefits humanity.</li>
+<li>2019: OpenAI creates a capped-profit arm; Microsoft invests $1 bn and becomes exclusive cloud.</li>
+<li>Dario Amodei (VP Research, led GPT-2/GPT-3 work), Daniela Amodei and colleagues leave OpenAI.</li>
+<li>2021: Anthropic founded as a public benefit corporation focused on AI safety research.</li>
+<li>Both bet on scaling laws: bigger models, more compute, predictable gains.</li>
+<li>Both frame their mission around safe AGI; both build chat assistants trained with human feedback.</li>
+</ul>
+</div>
+<div class="forkline" aria-hidden="true"></div>
+<div class="split">
+<div class="lane l1"><h3><i style="background:var(--oa)"></i>OpenAI: reach and platform</h3>
+<ul class="ms">
+<li><b>Nov ’22</b><span>ChatGPT launches; 100 m users in about two months, the fastest consumer adoption on record at the time.</span></li>
+<li><b>2023</b><span>GPT-4, ChatGPT Plus, plugins; Microsoft adds a multi-billion investment. Board fires and reinstates Sam Altman (November).</span></li>
+<li><b>2024</b><span>GPT Store, GPT-4o voice, o1 reasoning models, Sora video.</span></li>
+<li><b>Jan ’25</b><span>Stargate infrastructure venture announced with SoftBank and Oracle.</span></li>
+<li><b>2025</b><span>GPT-5; open-weight gpt-oss; Sora app; Atlas browser; Instant Checkout with Stripe; io (Jony Ive) acquired; about $1.4 tn of compute commitments.</span></li>
+<li><b>Oct ’25</b><span>Recapitalisation: OpenAI Foundation controls OpenAI Group PBC; Microsoft holds about 27%.</span></li>
+<li><b>2026</b><span>Ads in ChatGPT (January); Frontier enterprise agent platform (February); $122 bn round at $852 bn (March); confidential IPO filing (June); ads pass $1 bn run-rate (August); about 1.2 bn weekly users.</span></li>
+</ul></div>
+<div class="lane l2"><h3><i style="background:var(--an)"></i>Anthropic: depth and trust</h3>
+<ul class="ms">
+<li><b>Dec ’22</b><span>Constitutional AI paper: training a model against written principles.</span></li>
+<li><b>2023</b><span>Claude launches, mostly via API; Responsible Scaling Policy; Amazon and Google invest.</span></li>
+<li><b>2024</b><span>Claude 3 family; Artifacts; computer use; Model Context Protocol (MCP) released as an open standard.</span></li>
+<li><b>2025</b><span>Claude Code (preview February, generally available May) becomes the breakout product; Claude 4; Claude on AWS, Google Cloud and Microsoft; enterprise share overtakes OpenAI (Menlo, mid-2025).</span></li>
+<li><b>Feb ’26</b><span>Super Bowl campaign: "Ads are coming to AI. But not to Claude." Series G: $30 bn at $380 bn.</span></li>
+<li><b>Feb–Mar ’26</b><span>Refuses Pentagon demands to drop limits on mass surveillance and autonomous weapons; designated a supply-chain risk; sues. Claude reaches No. 1 on the US App Store.</span></li>
+<li><b>2026</b><span>Run-rate about $30 bn (April) and about $47 bn (May); Series H $65 bn at $965 bn; Google/Broadcom TPU and Amazon capacity deals; confidential IPO filing (June 1); reported run-rate above $65 bn (August).</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="numbers" style="background:var(--soft)"><div class="wrap">
+<h2>By the numbers: different scoreboards</h2>
+<p class="lead">OpenAI wins on reach; Anthropic wins on enterprise and developer spend and on capital efficiency. Each scale is shared within its chart.</p>
+<div class="pairs">
+<div class="pair"><h4>Weekly or monthly users (consumer reach)</h4>
+<div class="row"><span>ChatGPT</span><div class="t"><i style="width:100%;background:var(--oa)"></i></div><span class="v">~1.2 bn WAU</span></div>
+<div class="row"><span>Claude</span><div class="t"><i style="width:20%;background:var(--an)"></i></div><span class="v">~245 m MAU</span></div>
+<p class="note">ChatGPT: OpenAI, late 2026. Claude: Sensor Tower estimate, May 2026. Different metrics (weekly vs monthly), so the true gap is wider than shown.</p></div>
+<div class="pair"><h4>Enterprise LLM API spend share, 2026</h4>
+<div class="row"><span>Anthropic</span><div class="t"><i style="width:100%;background:var(--an)"></i></div><span class="v">55%</span></div>
+<div class="row"><span>OpenAI</span><div class="t"><i style="width:56%;background:var(--oa)"></i></div><span class="v">31%</span></div>
+<p class="note">Menlo Ventures 2026 report. In 2023 the split was about 50% OpenAI, 12% Anthropic.</p></div>
+<div class="pair"><h4>Coding agent run-rate, early 2026</h4>
+<div class="row"><span>Claude Code</span><div class="t"><i style="width:100%;background:var(--an)"></i></div><span class="v">$2.5 bn</span></div>
+<div class="row"><span>Codex</span><div class="t"><i style="width:40%;background:var(--oa)"></i></div><span class="v">~$1 bn</span></div>
+<p class="note">Claude Code: Anthropic, February 2026. Codex: reported, end of January 2026, not officially broken out.</p></div>
+<div class="pair"><h4>Company revenue run-rate, latest reported</h4>
+<div class="row"><span>Anthropic</span><div class="t"><i style="width:100%;background:var(--an)"></i></div><span class="v">$65 bn+</span></div>
+<div class="row"><span>OpenAI</span><div class="t"><i style="width:77%;background:var(--oa)"></i></div><span class="v">~$50 bn</span></div>
+<p class="note">Anthropic: Bloomberg, unconfirmed, through July 2026. OpenAI: Financial Times, end of September 2026. Dates differ; treat as approximate.</p></div>
+<div class="pair"><h4>Last private valuation</h4>
+<div class="row"><span>Anthropic</span><div class="t"><i style="width:100%;background:var(--an)"></i></div><span class="v">$965 bn</span></div>
+<div class="row"><span>OpenAI</span><div class="t"><i style="width:88%;background:var(--oa)"></i></div><span class="v">$852 bn</span></div>
+<p class="note">Anthropic Series H, May 2026. OpenAI round closed March 2026.</p></div>
+<div class="pair"><h4>Projected path to profit (reported 2025 plans)</h4>
+<div class="row"><span>Anthropic</span><div class="t"><i style="width:40%;background:var(--an)"></i></div><span class="v">break-even 2028</span></div>
+<div class="row"><span>OpenAI</span><div class="t"><i style="width:100%;background:var(--oa)"></i></div><span class="v">profit ~2030</span></div>
+<p class="note">WSJ and Fortune reporting, November 2025; OpenAI expected to burn roughly 14× Anthropic's cash before profitability. Plans have likely shifted with 2026 growth.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="cascade"><div class="wrap">
+<h2>Strategy cascade: where to play, how to win</h2>
+<p class="lead">Using Lafley and Martin's choice cascade, the two companies differ on almost every choice.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Choice</th><th class="o">OpenAI</th><th class="a">Anthropic</th></tr></thead><tbody>
+<tr><td>Winning aspiration</td><td>Be the default AI for everyone: the personal assistant, platform and infrastructure of the AGI era</td><td>Be the most trusted frontier model for work, proving safety and commercial success reinforce each other</td></tr>
+<tr><td>Primary customer</td><td>Consumers first (free, Go, Plus, Pro), then enterprises</td><td>Developers and enterprises first, professionals (Pro, Max) second</td></tr>
+<tr><td>Core product</td><td>ChatGPT as a super-app: chat, search, shopping, video, browser, apps inside chat, devices</td><td>Claude models and agents for work: Claude Code, Claude apps, Cowork, Claude for Financial Services, integrations through MCP</td></tr>
+<tr><td>Revenue model</td><td>Subscriptions plus advertising plus commerce plus enterprise plus API</td><td>API usage plus enterprise and professional subscriptions; no advertising</td></tr>
+<tr><td>Distribution</td><td>Direct-to-consumer brand; Microsoft Azure; own apps; partnerships (Apple, retailers)</td><td>Every major cloud (AWS Bedrock, Google Vertex, Microsoft Foundry); developer tools (Cursor, GitHub Copilot); direct enterprise sales</td></tr>
+<tr><td>Capability edge</td><td>Breadth: multimodal (voice, image, video), reasoning, consumer UX, scale of usage data</td><td>Depth: coding, long agentic tasks, tool use, reliability, steerability</td></tr>
+<tr><td>Infrastructure</td><td>Vertical integration: Stargate data centres, custom chips with Broadcom, about $1.4 tn commitments</td><td>Multi-vendor: Google TPUs, Amazon Trainium, Nvidia GPUs; partners build, Anthropic rents</td></tr>
+<tr><td>Trust posture</td><td>Broad access, iterative deployment, ad-supported free tier, government partnerships</td><td>Safety brand: Responsible Scaling Policy, Constitutional AI, interpretability research, use limits kept even under government pressure</td></tr>
+<tr><td>Governance</td><td>Non-profit Foundation controls a PBC; Microsoft about 27%; history of 2023 board crisis</td><td>PBC with a Long-Term Benefit Trust that elects a growing share of the board; Amazon and Google as large minority investors</td></tr>
+<tr><td>Openness</td><td>Mostly closed models; released gpt-oss open weights in 2025</td><td>Closed models; open standards (MCP) instead of open weights</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="openai" style="background:var(--soft)"><div class="wrap">
+<h2>OpenAI's strategy: aggregate demand, then monetise it every way</h2>
+<div class="two">
+<div>
+<p>OpenAI's playbook resembles Google's and Apple's combined: own the consumer entry point, layer monetisation on top, then integrate down into infrastructure and hardware so no supplier can squeeze it.</p>
+<h3>The five moves</h3>
+<ol>
+<li><strong>Aggregator of intent.</strong> ChatGPT is where a billion people start questions. That makes it a rival to search for attention and commercial intent.</li>
+<li><strong>Freemium plus ads.</strong> Ads began in January 2026 for free and Go tiers in the US and passed $1 bn run-rate by August, with catalog-driven shopping ads and an Ads Manager. Altman's argument: ad-subsidised free access gives value to more people than a subscription-only model.</li>
+<li><strong>Commerce and apps.</strong> Instant Checkout (2025), apps inside ChatGPT, and the Agentic Commerce Protocol with Stripe. In 2026 OpenAI stepped back from in-chat checkout toward discovery that sends shoppers to merchants: a sign that commerce is harder than search-style ads.</li>
+<li><strong>Vertical integration.</strong> Stargate data centres, custom chips with Broadcom, multi-cloud deals including AWS (2 GW of Trainium in the 2026 round), and devices with Jony Ive's io team (first device reportedly slipped to 2027).</li>
+<li><strong>Enterprise catch-up.</strong> ChatGPT Enterprise (more than 6 m seats reported) and Frontier, an agent-management platform (February 2026). OpenAI says enterprise passed 40% of revenue in April 2026 and aims to match consumer by end-2026.</li>
+</ol>
+</div>
+<div>
+<div class="call"><strong>Logic of the bet:</strong> intelligence will commoditise; the durable asset is the relationship with the end user and the habit of asking ChatGPT first. Scale also funds compute, which funds better models, which brings more users. This is a scale and brand strategy.</div>
+<h3>What it costs</h3>
+<ul>
+<li>Huge capital needs: about $1.4 tn of compute commitments over about eight years; projected losses through 2028 (one report: operating loss near $74 bn in 2028) and profitability around 2030.</li>
+<li>Focus spread across consumer chat, video, browser, devices, commerce, ads, enterprise, API, chips and data centres.</li>
+<li>Trust tension: ads inside a confidant-like product invite scrutiny on whether answers are neutral.</li>
+<li>Governance complexity: Foundation control, Microsoft's IP rights and revenue share until AGI is declared, and an IPO whose timing OpenAI has called uncertain.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="anthropic"><div class="wrap">
+<h2>Anthropic's strategy: win the work, sell through everyone, make trust the product</h2>
+<div class="two">
+<div>
+<p>Anthropic chose not to fight ChatGPT for consumer reach. It went where willingness to pay is highest and quality differences matter most: developers and enterprises running high-stakes, long-running tasks.</p>
+<h3>The five moves</h3>
+<ol>
+<li><strong>Focus on coding as the wedge.</strong> Coding is measurable, high-value and agentic. Claude became the default model in many coding tools, then Claude Code made Anthropic a direct product company in that market ($2.5 bn run-rate by February 2026, more than half from enterprise).</li>
+<li><strong>Enterprise-grade reliability.</strong> Long-context, tool use, agent workflows and predictable behaviour; vertical offerings such as Claude for Financial Services and Claude for Excel; desktop agents (Cowork) for knowledge work.</li>
+<li><strong>Be on every cloud.</strong> Claude is sold natively on AWS, Google Cloud and Microsoft, so enterprises buy it with existing cloud budgets and compliance. Anthropic avoids building its own data centres and instead secures capacity from Google/Broadcom TPUs, Amazon and others.</li>
+<li><strong>Open standards, not open weights.</strong> MCP became a common way for agents to connect to tools and data across vendors, which makes Claude the reference implementation without giving away the model.</li>
+<li><strong>Safety as brand and constraint.</strong> Responsible Scaling Policy, published system cards, interpretability research, no advertising, and usage limits kept against Pentagon pressure in 2026, at the cost of a contract worth up to $200 m and a supply-chain-risk designation now in court.</li>
+</ol>
+</div>
+<div>
+<div class="call m"><strong>Logic of the bet:</strong> value will accrue to whoever does the most economically valuable work most reliably. Enterprises pay per token at scale, care about trust and switch slowly once agents are wired into workflows. This is a focus and differentiation strategy.</div>
+<h3>What it costs</h3>
+<ul>
+<li>Small consumer footprint: about a fifth of ChatGPT's reach even after 2026 gains, so less brand pull and less consumer data.</li>
+<li>Concentration: a large share of revenue tied to coding and to a few large platform customers.</li>
+<li>Dependency: compute and distribution rely on Amazon and Google, which are also investors and competitors.</li>
+<li>Political exposure: the Pentagon designation shows that principled limits can carry real commercial and legal costs.</li>
+<li>Price pressure from cheaper models, including open-weight ones, in less demanding tasks.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="why" style="background:var(--soft)"><div class="wrap">
+<h2>Why they diverged: five forces behind the fork</h2>
+<div class="cards">
+<div class="card"><h4>1. Founding DNA</h4><p>Anthropic's founders left partly over how fast and how openly to commercialise. A safety-first identity made a careful, enterprise-paced, ad-free path natural. OpenAI's culture of shipping fast to learn from real use (iterative deployment) favoured consumer scale.</p></div>
+<div class="card"><h4>2. The ChatGPT accident</h4><p>OpenAI did not plan ChatGPT as its flagship; its viral success handed OpenAI the consumer market. Anthropic, arriving months later, could not win that race head-on and rationally chose another one.</p></div>
+<div class="card"><h4>3. Capital partners</h4><p>Microsoft's early, exclusive deal tied OpenAI to one cloud and pushed it to own the consumer relationship. Amazon and Google, competitors to Microsoft, needed a frontier model to sell on their clouds, which made Anthropic a natural multi-cloud supplier.</p></div>
+<div class="card"><h4>4. Product-market pull</h4><p>Developers discovered Claude was strong at code in 2024; Anthropic followed the demand with Claude Code. OpenAI's pull came from consumers: voice, images, shopping, video.</p></div>
+<div class="card"><h4>5. Business-model reinforcement</h4><p>Once OpenAI had a billion free users, ads became the only way to monetise most of them. Once Anthropic's revenue was mostly enterprise, an ad-free, privacy-first stance became a selling point rather than a cost. Each model then locked in further.</p></div>
+<div class="card"><h4>The upshot</h4><p>They started in the same fashion but answered the key question differently: OpenAI asked how to reach everyone; Anthropic asked who values reliability most. Different first customers produced different companies.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="powers"><div class="wrap two">
+<div>
+<h2>Seven Powers: where each moat comes from</h2>
+<p>Hamilton Helmer's framework (used in the Toyota case study) asks for a benefit plus a barrier. The two companies are building different powers.</p>
+<div class="call m"><strong>Counter-positioning is Anthropic's sharpest weapon.</strong> Its no-ads promise is hard for OpenAI to copy because ads are now a meaningful, growing revenue line that funds its free tier. Conversely, OpenAI's consumer scale is hard for Anthropic to copy without changing its business model.</div>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Power</th><th class="o">OpenAI</th><th class="a">Anthropic</th></tr></thead><tbody>
+<tr><td>Scale economies</td><td>Strong: largest usage spreads model and serving costs</td><td>Growing: enterprise token volume</td></tr>
+<tr><td>Network economies</td><td>Emerging: apps, GPTs, advertisers and merchants on a two-sided platform</td><td>Indirect: MCP ecosystem of tools and servers</td></tr>
+<tr><td>Counter-positioning</td><td>Weak vs Anthropic</td><td>Strong: no ads, safety limits, multi-cloud neutrality</td></tr>
+<tr><td>Switching costs</td><td>Moderate: memory, history, habits</td><td>Rising: agents and code workflows built around Claude Code and MCP</td></tr>
+<tr><td>Branding</td><td>Very strong: "ChatGPT" is the generic term for AI chat</td><td>Strong with developers and enterprises; trust-based</td></tr>
+<tr><td>Cornered resource</td><td>Compute access, talent, consumer data</td><td>Safety and alignment talent; capacity deals with Google and Amazon</td></tr>
+<tr><td>Process power</td><td>Fast shipping across many products</td><td>Training and evaluation process yielding reliable coding and agentic behaviour</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="risks" style="background:var(--soft)"><div class="wrap">
+<h2>Risks: what could break each strategy</h2>
+<div class="cards">
+<div class="card o"><h4>OpenAI</h4><ul>
+<li><strong>Financing risk:</strong> compute commitments far exceed current revenue; another downturn in capital markets could force cutbacks.</li>
+<li><strong>Ad trust risk:</strong> perceived bias in answers, regulation of conversational advertising, privacy rules (GDPR, DPDP Act in India).</li>
+<li><strong>Distribution risk:</strong> Google (Gemini in Android, Search, Workspace) and Apple control the operating systems where users live.</li>
+<li><strong>Execution spread:</strong> too many fronts at once; device delay is one sign.</li>
+<li><strong>Enterprise lag:</strong> lower share of enterprise model spend and coding agents.</li>
+</ul></div>
+<div class="card a"><h4>Anthropic</h4><ul>
+<li><strong>Concentration:</strong> coding and a few platform customers drive much of revenue; customers may switch to cheaper models.</li>
+<li><strong>Partner-competitor risk:</strong> Amazon, Google and Microsoft sell their own models beside Claude.</li>
+<li><strong>Government risk:</strong> the Pentagon designation and federal stop-use directive could spread to regulated customers until resolved.</li>
+<li><strong>Consumer gap:</strong> weaker brand reach if consumer habits shape enterprise buying.</li>
+<li><strong>Valuation risk:</strong> priced for continued hypergrowth ahead of an IPO.</li>
+</ul></div>
+<div class="card"><h4>Shared risks</h4><ul>
+<li>Model commoditisation and open-weight competition, including Chinese labs.</li>
+<li>Regulation: EU AI Act obligations, US state laws, copyright litigation.</li>
+<li>Energy and chip supply constraints.</li>
+<li>Safety incidents that trigger restrictions for the whole sector.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="payments"><div class="wrap two">
+<div>
+<h2>The fintech and payments lens</h2>
+<p>The split matters directly for banks, payment providers and regulators in Singapore and the UAE.</p>
+<ul>
+<li><strong>Agentic commerce:</strong> OpenAI is building a consumer purchase layer (Agentic Commerce Protocol with Stripe, shopping ads). This pushes card networks and wallets toward agent tokens, delegated authority and new dispute rules.</li>
+<li><strong>Bank deployment:</strong> regulated institutions generally buy models through cloud contracts they already have. Anthropic's presence on AWS, Google Cloud and Microsoft fits that procurement path; OpenAI is closing the gap via Azure and Frontier.</li>
+<li><strong>Model risk management:</strong> MAS's FEAT principles and Veritas toolkit, MAS's proposed guidelines on AI risk management, and the UAE's AI guidance all expect explainability, monitoring and vendor oversight. Published system cards and safety policies help vendor due diligence on either side.</li>
+<li><strong>Data:</strong> ad-funded tiers are a red flag for bank data policies; enterprise tiers of both vendors exclude training on customer data by default.</li>
+</ul>
+</div>
+<div class="call"><strong>For a payments product leader:</strong> expect a two-layer market. Consumer-facing agents (dominated by ChatGPT, Gemini and device makers) will start payments; back-office and compliance agents (where Claude leads in enterprise spend) will run screening, repair, reconciliation and reporting. Product roles that bridge agent payment initiation, ISO 20022 data quality and compliance controls sit in the gap between the two strategies.</div>
+</div></section>
+
+<section class="band" id="scenarios" style="background:var(--soft)"><div class="wrap">
+<h2>Scenarios to 2028</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Scenario</th><th>What happens</th><th class="o">Favours</th><th>Signals to watch</th></tr></thead><tbody>
+<tr><td>Assistant wins</td><td>A personal AI on every device captures attention and commerce; models commoditise</td><td>OpenAI (with Google, Apple)</td><td>Ad revenue growth, device launch, commerce conversion</td></tr>
+<tr><td>Agents for work win</td><td>Most value comes from agents doing paid work inside companies</td><td>Anthropic</td><td>Enterprise share, coding agent revenue, agent seats replaced</td></tr>
+<tr><td>Convergence</td><td>Each closes its gap: OpenAI in enterprise, Anthropic in consumer</td><td>Whoever executes better; margins compress</td><td>OpenAI enterprise share, Claude consumer MAU</td></tr>
+<tr><td>Commoditisation</td><td>Open and cheaper models match the frontier for most tasks</td><td>Clouds and distribution owners</td><td>Price per token trends, open-weight benchmarks</td></tr>
+<tr><td>Capital crunch</td><td>Funding tightens, IPO windows close</td><td>The more capital-efficient company</td><td>Cash burn disclosures in IPO filings</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="lessons"><div class="wrap two">
+<div>
+<h2>Lessons in differentiation for product leaders</h2>
+<ol>
+<li><strong>Choose the first customer deliberately.</strong> The same technology produced two companies because each served a different first customer.</li>
+<li><strong>Do not fight the leader on its ground.</strong> Anthropic avoided a consumer reach war it could not win and picked coding, where quality differences were large and measurable.</li>
+<li><strong>Turn constraints into positioning.</strong> No ads and safety limits became selling points for enterprises.</li>
+<li><strong>Business model shapes product.</strong> Ads push toward engagement and breadth; usage-based enterprise pricing pushes toward reliability and task completion.</li>
+<li><strong>Distribution can be borrowed.</strong> Selling through competitors' clouds gave Anthropic reach without consumer scale.</li>
+<li><strong>Open standards can be a moat.</strong> Owning the protocol (MCP) builds an ecosystem without giving away the model.</li>
+<li><strong>Every strategy has an unpaid bill.</strong> OpenAI carries capital risk; Anthropic carries concentration and political risk.</li>
+</ol>
+</div>
+<div class="call m"><strong>Interview angle:</strong> asked to compare the two, the strongest answer is not which is better. It is that both are coherent: each choice in the cascade reinforces the others. OpenAI's ads, devices and Stargate only make sense with consumer scale; Anthropic's no-ads, multi-cloud and coding focus only make sense with an enterprise-first customer. Coherence, not any single feature, is what makes differentiation durable.</div>
+</div></section>
+
+<section class="band" id="deeper" style="background:var(--soft)"><div class="wrap two">
+<div>
+<h2>Where much more depth exists</h2>
+<ul>
+<li>Unit economics: inference cost per query, gross margins and how ads vs API pricing change them.</li>
+<li>The coding-agent market: Claude Code, Codex, Cursor, GitHub Copilot and Google's offerings, with pricing.</li>
+<li>Governance: OpenAI Foundation vs Anthropic's Long-Term Benefit Trust and how each would behave in a crisis.</li>
+<li>The Pentagon case and its legal outcome for AI usage policies.</li>
+<li>IPO prospectuses, which would replace run-rate estimates with audited numbers.</li>
+<li>Google Gemini as the third strategy: distribution-first, bundled with Android, Search and Workspace.</li>
+<li>Agentic payments standards: Agentic Commerce Protocol, Visa and Mastercard agent tokens, AP2.</li>
+</ul>
+</div>
+<div class="call"><strong>Data caveats:</strong> many figures are private-company estimates from press reports. Run-rate revenue (latest month × 12) overstates trailing revenue in fast growth. User metrics differ (weekly vs monthly). Several figures conflict across outlets; the most cited or official value is shown and conflicts are noted.</div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ol class="src">
+<li>Anthropic, Series H announcement (May 2026): <a href="https://www.anthropic.com/news/series-h">anthropic.com/news/series-h</a></li>
+<li>Anthropic, Series G at $380 bn: <a href="https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation">anthropic.com</a></li>
+<li>PYMNTS, Anthropic hits $30 bn run-rate: <a href="https://www.pymnts.com/artificial-intelligence-2/2026/anthropic-hits-30-billion-run-rate-as-enterprise-demand-accelerates/">pymnts.com</a></li>
+<li>The Decoder (citing Bloomberg), run-rate above $65 bn: <a href="https://the-decoder.com/anthropic-increases-revenue-sevenfold-hits-annualized-rate-above-65-billion/">the-decoder.com</a></li>
+<li>Simon Willison, Anthropic revenue milestones: <a href="https://simonwillison.net/2026/may/29/anthropic/">simonwillison.net</a></li>
+<li>Bloomberg, Anthropic, Google and Broadcom TPU deal: <a href="https://www.bloomberg.com/news/articles/2026-04-06/broadcom-confirms-deal-to-ship-google-tpu-chips-to-anthropic">bloomberg.com</a></li>
+<li>DatacenterDynamics, TPU capacity deal: <a href="https://datacenterdynamics.com/en/news/broadcom-to-develop-google-tpus-until-2031-anthropic-signs-deal-with-both-companies-for-35gw-of-tpus/">datacenterdynamics.com</a></li>
+<li>OpenAI, funding round announcement: <a href="https://openai.com/index/accelerating-the-next-phase-ai/">openai.com</a></li>
+<li>Yahoo Finance, OpenAI closes $122 bn round at $852 bn: <a href="https://finance.yahoo.com/markets/stocks/articles/openai-closes-122bn-funding-round-093126735.html">finance.yahoo.com</a></li>
+<li>SiliconANGLE, OpenAI ad business at $1 bn run-rate: <a href="https://siliconangle.com/2026/08/31/openai-says-its-ad-business-has-already-hit-1b-in-annualized-revenue/">siliconangle.com</a></li>
+<li>AI Magazine, OpenAI users, valuation and Stargate: <a href="https://aimagazine.com/news/openais-billion-users-us-852bn-valuation-and-stargate">aimagazine.com</a></li>
+<li>The Decoder, OpenAI revenue and capital: <a href="https://the-decoder.com/openai-revenue-keeps-surging-as-company-seeks-30-billion-in-fresh-capital/">the-decoder.com</a></li>
+<li>OpenAI, Reimagining advertising with AI: <a href="https://openai.com/index/reimagining-advertising-with-ai/">openai.com</a></li>
+<li>Digiday, shopping ads in ChatGPT: <a href="https://digiday.com/marketing/openai-makes-it-easier-to-run-shopping-ads-in-chatgpt/">digiday.com</a></li>
+<li>TechCrunch, Instant Checkout launch (2025): <a href="https://techcrunch.com/2025/09/29/openai-takes-on-google-amazon-with-new-agentic-shopping-system">techcrunch.com</a></li>
+<li>MediaPost, OpenAI on commerce and advertising: <a href="https://www.mediapost.com/publications/article/413807/openai-admits-commerce-and-advertising-are-not-eas.html">mediapost.com</a></li>
+<li>OpenAI, Introducing Frontier: <a href="https://openai.com/index/introducing-openai-frontier/">openai.com</a></li>
+<li>OpenAI, Next phase of enterprise AI: <a href="https://openai.com/index/next-phase-of-enterprise-ai">openai.com</a></li>
+<li>TechTarget, Frontier targets enterprises: <a href="https://www.techtarget.com/it-infrastructure/news/366638800/OpenAI-Frontier-AI-agent-platform-targets-enterprises">techtarget.com</a></li>
+<li>Menlo Ventures, 2025 mid-year LLM market update: <a href="https://menlovc.com/perspective/2025-mid-year-llm-market-update/">menlovc.com</a></li>
+<li>Menlo Ventures, 2026 enterprise AI report (PDF): <a href="https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf">menlovc.com</a></li>
+<li>Bloomberg, Claude Code as Anthropic's surprise hit: <a href="https://www.bloomberg.com/news/articles/2026-02-20/the-surprise-hit-that-made-anthropic-into-an-ai-juggernaut-mlve4nc2">bloomberg.com</a></li>
+<li>Axios, Anthropic pledges ad-free Claude: <a href="https://www.axios.com/2026/02/04/anthropic-ads-openai-super-bowl">axios.com</a></li>
+<li>Fortune, Super Bowl ads and the rivalry: <a href="https://fortune.com/2026/02/09/super-bowl-ads-anthropic-openai-rivalry-trash-talk-ai-agent-war/">fortune.com</a></li>
+<li>NPR, Anthropic rejects Pentagon demands: <a href="https://www.npr.org/2026/02/26/nx-s1-5727847/anthropic-defense-hegseth-ai-weapons-surveillance">npr.org</a></li>
+<li>Arms Control Association, supply-chain-risk designation: <a href="https://www.armscontrol.org/act/2026-04/news-briefs/pentagon-labels-ai-company-supply-chain-risk">armscontrol.org</a></li>
+<li>CFR, the standoff as a test of US credibility: <a href="https://www.cfr.org/articles/anthropics-standoff-with-the-pentagon-is-a-test-of-u-s-credibility">cfr.org</a></li>
+<li>TechCrunch, Claude rises in App Store after Pentagon dispute: <a href="https://techcrunch.com/2026/02/28/anthropics-claude-rises-to-no-2-in-the-app-store-following-pentagon-dispute/">techcrunch.com</a></li>
+<li>TechCrunch, Claude winning paid consumers: <a href="https://techcrunch.com/2026/06/25/anthropics-claude-is-winning-over-paid-consumers-a-market-owned-by-chatgpt/">techcrunch.com</a></li>
+<li>TechCrunch, OpenAI files confidentially for IPO: <a href="https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentially-for-ipo/">techcrunch.com</a></li>
+<li>TechRepublic, OpenAI IPO timing: <a href="https://www.techrepublic.com/article/news-openai-2026-ipo-delay-anthropic-impact/">techrepublic.com</a></li>
+<li>Fortune, OpenAI recapitalisation and Microsoft stake: <a href="https://fortune.com/2025/10/28/openai-for-profit-restructuring-microsoft-stake/">fortune.com</a></li>
+<li>Fortune, OpenAI losses through 2028: <a href="https://fortune.com/2025/11/12/openai-cash-burn-rate-annual-losses-2028-profitable-2030-financial-documents/">fortune.com</a></li>
+<li>Gizmodo, OpenAI losses vs Anthropic break-even: <a href="https://gizmodo.com/openai-will-lose-74-billion-the-same-year-that-anthropic-breaks-even-report-2000684287">gizmodo.com</a></li>
+<li>MacRumors, OpenAI device delayed to 2027: <a href="https://www.macrumors.com/2026/02/10/openais-jony-ive-designed-device-delayed-to-2027/">macrumors.com</a></li>
+<li>Helmer, 7 Powers: <a href="https://7powers.com/">7powers.com</a></li>
+</ol>
+<p class="note">Prepared 9 December 2026 by Claude (Anthropic). Figures as reported in the sources; "~" marks approximations.</p>
+</div></section>
+
+</body>
+</html>
